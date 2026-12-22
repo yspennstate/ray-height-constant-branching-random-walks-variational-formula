@@ -1,0 +1,996 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\Ph}{\widehat{\mathbb{P}}}
+\newcommand{\Eh}{\widehat{\mathbb{E}}}
+\newcommand{\Fc}{\mathcal{F}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\ZZ}{\mathcal{Z}}
+
+\title[A variational formula for ray heights]{A variational formula for the $\sqrt{n\log n}$ ray-height constant of branching random walks}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+
+\subjclass[2020]{60J80, 60G50}
+\keywords{branching random walk, infinite rays, heavy tails, one big jump, second moment method}
+
+\emergencystretch=2em
+
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{abstract}
+A\"id\'ekon, Hu and Shi proved that, for branching random walks whose critically tilted step has positive mean and a polynomial left tail, the infimum over infinite rays $\xi$ of $\limsup_n V(\xi_n)/\sqrt{n\log n}$ is a positive constant $a_1$ on survival, and asked for its value. Under exactly their hypotheses we express $a_1$ through one litter, that is, the displacements of the children of a single particle. The input is the expected tilted mass of drops of size within relative error $\delta$ of $y$, in litters of total tilted weight at most $e^{t^*Z}$. This mass defines a function $G_\delta$ of $Z$, and $a_1$ is the limit as $\delta\to0$ of a one-dimensional variational problem for $G_\delta$, with error at most a constant times $\delta$. Explicit values come out only for special classes: matched polynomial tails, exponentially many siblings at one site, and drops restricted to a geometric grid.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $(V(u),u\in\T)$ be a branching random walk on $\R$. The root sits at $0$, and each particle $u$ gives birth to children whose displacements from $V(u)$ form an independent copy of a point process. We call the collection of children of one particle, with their displacements, its \emph{litter}, and write $X_1,X_2,\dots$ for the displacements in a generic litter. A \emph{drop} of size $y>0$ is a displacement equal to $-y$. Write $|u|$ for the generation of $u$ and $u_i$ for its ancestor in generation $i\le|u|$, let $\mu$ be the intensity measure of the point process, assume $\mu(\R)>1$, and let $\Pb^*$ be $\Pb$ conditioned on survival.
+
+A\"id\'ekon, Hu and Shi~\cite{AHS} work under the assumption (H1$'$): there is $s>0$ with $\int e^{-sx}\mu(dx)=1$; the smallest such $s$ is denoted $t^*$, and we write $t=t^*$; the integral $\int xe^{-tx}\mu(dx)$ is well defined and positive; and $\mu((-\infty,0))>0$. Put
+\[
+ W=\sum_ie^{-tX_i},\qquad \nu(dx)=e^{-tx}\mu(dx),\qquad m=\int x\,\nu(dx),\qquad H(n)=\sqrt{n\log n}.
+\]
+We call $W$ the \emph{weight} of the litter. By the choice of $t$, $\E W=1$ and $\nu$ is a probability measure. Their result on rays is the following, where $\log_+x=\max(\log x,0)$.
+
+\begin{theoremA}[{\cite[Theorem~1.2]{AHS}}]
+Assume \textup{(H1$'$)} and suppose that there are $\beta>1$ and $q<\infty$ such that
+\begin{gather}
+ \int|x|^{\beta}\,\nu(dx)<\infty,\qquad \E[W\log_+W]<\infty,\label{eq:hyp1}\\
+ \vartheta(y):=\Pb\big(\text{some child in the litter has }X_i\le-y\big)\ \ge\ e^{-ty}y^{-q}\quad\text{for all large }y.\label{eq:hyp2}
+\end{gather}
+Then there is a constant $a_1\in(0,\infty)$ such that, $\Pb^*$-almost surely,
+\[
+ \inf_\xi\,\limsup_{n\to\infty}\frac{V(\xi_n)}{H(n)}=a_1 .
+\]
+\end{theoremA}
+
+Here $\xi=(\xi_0,\xi_1,\dots)$ runs over the infinite rays of $\T$, that is, over the infinite paths that start at the root and pass from a particle to one of its children. (The set of rays in~\cite{AHS} contains finite rays as well; the upper limit concerns the infinite ones, and only these are used in~\cite[Section~6]{AHS}.) Open Question~2 of~\cite{AHS} reads: ``In Theorem~1.2, what is the value of $a_1$?''
+
+Two things were known. The proof in~\cite[Section~6]{AHS} gives $a_1>0$ by a first moment count, which yields $a_1\ge\sqrt{m(\beta-1)/t}$ although this is not stated there. It gives $a_1<\infty$ by an embedded Galton--Watson process, with a constant that is not explicit. In~\cite{ShmBounds} it was shown that
+\begin{equation}\label{eq:oldbounds}
+ 2\sqrt{\frac{m(\beta-1)}{t}}\ \le\ a_1\ \le\ 2\sqrt{\frac{m(q-2)}{t}}
+\end{equation}
+whenever $\beta$ and $q$ satisfy the conditions in \eqref{eq:hyp1} and \eqref{eq:hyp2}; that $a_1=2\sqrt{m(\beta-1)/t}$ when the moment condition holds for all exponents below $\beta$ and the condition \eqref{eq:hyp2} holds for all $q>\beta+1$; and that for fixed $(t,m,\beta,q)$ the values of $a_1$ fill the whole interval~\eqref{eq:oldbounds}. The last fact shows that no function of the parameters named in Theorem~A can be the answer. Even $\nu$ and the law of the lowest child together do not determine $a_1$~\cite[Theorem~1.4]{ShmBounds}. The value for a general law whose two tails do not match was left open there. The abstract of a preprint of He~\cite{He26}, whose text is no longer available, states a formula for $a_1$ as an infimum over weightings of the offspring that depend on the generation and the position and have finite energy. We do not use it. The formula below involves a single litter.
+
+\subsection{The result}
+We prove a formula for $a_1$ in which everything is computed from one litter. For $0<\delta<1/8$, $y>1$ and $Z>0$ let
+\begin{equation}\label{eq:p}
+ p_\delta(y,Z)=\E\Big[\mathbf 1_{\{W\le e^{tZ}\}}\sum_ie^{-tX_i}\,\mathbf 1_{\{(1-\delta)y\le-X_i\le(1+\delta)y\}}\Big],
+\end{equation}
+the tilted mass of drops of size close to $y$ in litters whose weight is at most $e^{tZ}$. We call $Z$ the \emph{budget}. The corresponding \emph{cost} is
+\begin{equation}\label{eq:c}
+ c_\delta(y,Z)=\frac mt\Big(\frac{\log(1/p_\delta(y,Z))}{\log y}-1\Big),\qquad c_\delta(y,Z)=\infty\ \text{ if }p_\delta(y,Z)=0 .
+\end{equation}
+By \eqref{eq:hyp1} there are $y_*>e$ and $c_*>0$ with $c_\delta(y,Z)\ge c_*$ for all $y\ge y_*$, $Z>0$ and $0<\delta<1/8$ (Lemma~\ref{lem:G}). Fix such a $y_*$ and set, with $1/\infty=0$,
+\begin{equation}\label{eq:G}
+ G_\delta(Z)=\sup_{y_*\le y\le Z}\frac{y}{c_\delta(y,Z)},\qquad Z\ge y_* .
+\end{equation}
+The function $G_\delta$ is nondecreasing, and it lies between two multiples of $Z$ for large $Z$. For a function $\Phi$ that is positive on some half-line let
+\begin{equation}\label{eq:A}
+ \cA(\Phi)=\inf_b\ \limsup_{Z\to\infty}\Big(\frac{b(Z)}{\Phi(Z)}+\frac1{b'(Z)}\Big),
+\end{equation}
+where $b$ runs over the positive $C^1$ functions with $b'>0$ on a half-line, which may depend on $b$.
+
+\begin{theorem}\label{thm:main}
+Assume the hypotheses of Theorem~A, and let $A_\delta=\cA(G_\delta)$ for $0<\delta<1/8$. Then $A_\delta\in(0,\infty)$, $A_\delta$ does not decrease when $\delta$ decreases, and
+\[
+ a_1=\lim_{\delta\downarrow0}A_\delta .
+\]
+Moreover there is a constant $K<\infty$, which depends only on the reproduction law, such that
+\[
+ A_\delta\le a_1\le A_\delta+K\delta\qquad\text{for all }0<\delta<1/8 .
+\]
+\end{theorem}
+
+This is a variational formula, not a closed form. The right-hand side contains no tree, no ray and no generation; it depends only on the joint law, under the tilting, of the displacement of a child and the weight of its litter. Two limits remain in it: $Z\to\infty$ inside \eqref{eq:A}, because $a_1$ depends only on the behaviour of the litter at large scales, and $\delta\to0$ outside. A law satisfying the hypotheses of Theorem~A may have a tail that oscillates between different powers on all scales, and then an elementary expression should not be expected. When $G_\delta$ is close to linear the variational problem can be solved.
+
+\begin{corollary}\label{cor:linear}
+Assume the hypotheses of Theorem~A. Then
+\[
+ \lim_{\delta\downarrow0}\ 2\Big(\limsup_{Z\to\infty}\frac{G_\delta(Z)}Z\Big)^{-1/2}\ \le\ a_1\ \le\ \lim_{\delta\downarrow0}\ 2\Big(\liminf_{Z\to\infty}\frac{G_\delta(Z)}Z\Big)^{-1/2}.
+\]
+In particular, if both bounds equal $2/\sqrt g$, then $a_1=2/\sqrt g$.
+\end{corollary}
+
+Three classes in which the value is explicit are treated in Section~\ref{sec:examples}. First, Corollary~\ref{cor:linear} gives back \eqref{eq:oldbounds}, and with it $a_1=2\sqrt{m(\beta-1)/t}$ for matched tails (Proposition~\ref{prop:matched}). Second, there is a family of laws indexed by $\alpha\in[0,1]$ and $\gamma>0$, all with $t=m=1$ and with the same tilted law $\nu$ and the same law of the lowest child, for which
+\begin{equation}\label{eq:sibintro}
+ a_1=2\sqrt{\min(2-\alpha,\,1+\gamma)} .
+\end{equation}
+In these laws a litter has at most one occupied negative site; at $-j$ it has either about $j^\alpha$ or about $e^{\gamma j}$ children. These are the laws of Open Problem~2 of~\cite{ShmBounds}, where the upper bounds $a_1\le2\sqrt{2-\alpha}$ and, for $\gamma<1$, $a_1\le2\sqrt{1+\gamma}$ were noted. The matching lower bound is proved here. If the large litters have $2^{\lceil j^{3/2}\rceil}$ children instead, then $a_1=2\sqrt{2-\alpha}$ by~\cite[Theorem~1.4]{ShmBounds}. The laws with $\alpha=0$ and $\gamma<1$ show that the order $\delta$ of the error in Theorem~\ref{thm:main} cannot be improved (Remark~\ref{rem:order}). Third, if the drops of least cost have sizes $\rho,\rho^2,\rho^3,\dots$ for some $\rho>1$ and tilted masses $\rho^{-j\tau}$ up to a constant factor, and all other drops are sufficiently rare, then $a_1=\sqrt{2(\rho+1)m(\tau-1)/t}$ (Proposition~\ref{prop:grid}, with $t=1$). There $G_\delta$ is close to a step function, the two bounds of Corollary~\ref{cor:linear} differ, and the value lies strictly between them.
+
+\subsection{Why the formula has this shape, and what has to be proved}
+The tilted walk has drift $m>0$, so a ray that stays below $aH(n)$ must compensate by drops. If drops of size $y$ are used near height $h$, one is needed about every $y/m$ generations. The tilted probability of a drop of this size at some time during $y/m$ generations is about $y\,p_\delta(y,\cdot)$, which is $h^{-(t/m)c_\delta+o(1)}$ when $y$ is of order $h$. During these $y/m$ generations $H$ grows by about $(y/(mh))\log h$. The exponential cost per unit of height is therefore
+\[
+ \frac{(t/m)\,c_\delta\,\log h}{(y/(mh))\log h}=t\,h\,\frac{c_\delta}{y},
+\]
+and the best choice of $y$ replaces $c_\delta/y$ by $1/G_\delta$. The question is at which budget $Z$ the function $G_\delta$ has to be taken.
+
+Suppose the ray stays above a floor $F(h)$ and below the ceiling $ah$. A particle just below the ceiling can use a drop of size at most $ah-F(h)$. It turns out that the same quantity limits the weight of the litters that the ray can use. At height $h$ the expected number of particles that have followed the prescribed corridor and sit just below the ceiling is about $e^{tah}$ times the tilted probability of the corridor, which is $e^{-tF(h)}$ if $F$ is the accumulated cost divided by $t$. A litter of weight at least $e^{tZ}$ has probability at most $e^{-tZ}$, because $\E W=1$. So litters with $Z>ah-F(h)$ are not met, and $Z(h)=ah-F(h)$ is the budget. Since $F'(h)=h/G_\delta(Z(h))$, we arrive at the self-consistent equation
+\begin{equation}\label{eq:ode0}
+ Z'(h)=a-\frac h{G_\delta(Z(h))} .
+\end{equation}
+A ray below $aH(n)$ exists if \eqref{eq:ode0} has a solution that stays positive for ever, and does not exist if every solution hits zero. Writing the solution as an inverse function, $h=b(Z)$, turns \eqref{eq:ode0} into $b/G_\delta+1/b'=a$, which is the origin of \eqref{eq:A}.
+
+The matched case in~\cite{ShmBounds} did not need this equation. There the lower bound used only the moments of $\nu$, hence the masses $p_\delta(y,\infty)$, and the upper bound used only the lowest child, hence $\vartheta$. Neither quantity decides the general case~\cite[Theorem~1.4]{ShmBounds}. A litter with $N$ children at one site counts $N$ times in the first moment, but one rare event produces all $N$ of them, and the second moment of the number of descendants sees $N^2$. The restriction $W\le e^{tZ}$ inside the expectation \eqref{eq:p} accounts for this in both directions at once. The first moment argument has to be charged $e^{-tZ}$ for a litter above the budget, and the second moment argument has to pay $\E[W^2;W\le e^{tZ}]\le e^{tZ}$ for a litter within it. The two amounts agree, for every joint law of the siblings, and this is why the upper and lower bounds meet.
+
+Three points make the step from this heuristic to a proof more than routine. In the lower bound the floor cannot be raised in finitely many rounds, as in~\cite{ShmBounds}, since $G_\delta$ may oscillate for ever. The constraint along the whole curve $Z(h)$ has to be imposed at once, with an estimate uniform over the starting height and over intervals $[h_0,h]$ of unbounded ratio (Proposition~\ref{prop:cost}). In the upper bound the tilted mass of a window $[(1-\delta)y,(1+\delta)y]$ may be concentrated at any point of it, so that each drop may miss its target by $\delta y$. There are of order $H(n)/\log n$ drops up to generation $n$, and these errors could add up. We therefore let the duration of a block depend on the starting position of the particle. This removes the error in space and turns it into a relative error of order $\delta$ in time. Finally, the sizes $y$ of the best drops may jump from one block to the next, so the construction keeps the peaks of the path, and not its floors, on a prescribed line.
+
+\subsection{Related work}
+Under (H1$'$), for a tilted law with a regularly varying density at $-\infty$ and under further moment and sibling conditions, Barral, Hu and Madaule~\cite{BHM18} found the limit law of the lowest position in generation $n$; in their proof the lowest particle is reached through one large drop. The upper bound of Theorem~A in~\cite{AHS} uses the same mechanism repeatedly, once in each of a sequence of blocks, and our construction in Section~\ref{sec:upper} does so too. The estimate for sums of truncated steps in Section~\ref{sec:lower} is in the tradition of Nagaev~\cite{Nag79}. In the boundary case, where the tilted walk is centred, the corresponding heights are of order $n^{1/3}$ and the constants are explicit: see Fang and Zeitouni~\cite{FZ10} and Faraud, Hu and Shi~\cite{FHS12} for the consistent minimal displacement, and Jaffuel~\cite{J12} for the critical barrier. For stretched-exponential tilted tails with exponent less than $1/2$, and siblings with i.i.d.\ displacements independent of their number, Chen and Hou~\cite[Theorem~1.5]{CH26} proved the analogue of Theorem~A on the scale $n^{1/(2-\varrho)}$, where $\varrho$ is the exponent, again without the value of the constant. For branching random walks with heavy-tailed displacements that are killed below a superlinear barrier, Samanta~\cite{Sam26} found that a constraint along infinite surviving rays moves the critical value from the $2$ of a first moment heuristic to $4$.
+
+\subsection{Outline of the proof}
+Section~\ref{sec:prelim} contains the properties of $G_\delta$ and $\cA$ and the many-to-one formula. We replace $G_\delta$ by an average $\Gamma_\delta$ over $[Z,(1+\delta)Z]$, which is locally Lipschitz, and show that $\cA(\Gamma_\delta)$ is the least slope $a$ for which $Z'=a-h/\Gamma_\delta(Z)$ has a solution on a half-line that stays in the range where $\Gamma_\delta$ is Lipschitz. Section~\ref{sec:lower} proves $a_1\ge\cA(\Gamma_\delta)$. We impose the floor $aH-Z(H)$ and the budget $Z(H)$ along the solution with a slope slightly larger than $a$, bound the tilted probability of the constrained path by $\exp(-t\int h/\Gamma_\delta(Z(h))\,dh)$, and conclude by a first moment count of the first violation. Section~\ref{sec:upper} proves $a_1\le\cA(\Gamma_\delta)+K\delta$ by a second moment argument on a subtree in which every block contains exactly one drop. Section~\ref{sec:conclusion} combines the two bounds. Section~\ref{sec:examples} contains the explicit classes, and Section~\ref{sec:open} lists open problems.
+
+\section{Preliminaries}\label{sec:prelim}
+
+The hypotheses of Theorem~A are in force throughout, with $\beta$ and $q$ as in \eqref{eq:hyp1} and \eqref{eq:hyp2}. The letters $C$, $C(\delta)$ denote finite constants that may change from line to line; $C$ depends only on the reproduction law, $C(\delta)$ may also depend on $\delta$. When a statement holds ``for large $h$'' we say what the threshold depends on whenever it matters. Since $\E W=1$, almost surely every litter has finite weight; hence it has finitely many children in every half-line $(-\infty,x]$, and if it has a child with negative displacement, then it has a largest drop.
+
+\subsection{The function \texorpdfstring{$G_\delta$}{G} and its average}
+
+\begin{lemma}\label{lem:G}
+\begin{enumerate}
+\item[(i)] There are $y_*>e$ and $c_*>0$ with $c_\delta(y,Z)\ge c_*$ for all $y\ge y_*$, $Z>0$, $0<\delta<1/8$.
+\item[(ii)] For every $\delta\in(0,1/8)$ there is $y(\delta)$ such that $p_\delta(y,Z)\ge\frac{t\delta}2\,y^{1-q}$ whenever $y\ge y(\delta)$ and $y\le(1-\delta)Z$.
+\item[(iii)] $G_\delta(Z)$ is nondecreasing in $Z$ and in $\delta$. There are constants $0<g_-<g_+<\infty$, independent of $\delta$, and $Z_\delta<\infty$ such that $g_-Z\le G_\delta(Z)\le\frac12g_+Z$ for $Z\ge Z_\delta$.
+\item[(iv)] If $y_*$ is replaced by a larger number, $G_\delta(Z)$ does not change for large $Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By Markov's inequality, for $\delta<1/8$,
+\[
+ p_\delta(y,Z)\le\nu\big((-\infty,-\tfrac78y]\big)\le\big(\tfrac87\big)^\beta y^{-\beta}\int|x|^\beta\nu(dx)=:C_0y^{-\beta}.
+\]
+If $y_*>e$ is such that $C_0\le y_*^{(\beta-1)/2}$, then $p_\delta(y,Z)\le y^{-(\beta+1)/2}$ for $y\ge y_*$, and \eqref{eq:c} gives $c_\delta(y,Z)\ge c_*:=m(\beta-1)/(2t)$.
+
+(ii) Let $M$ be the largest drop in the litter, and $M=-\infty$ if there is no negative displacement. Then $\vartheta(s)=\Pb(M\ge s)$ for $s>0$. Put $l=(1-\delta)y$ and $u=(1+\delta)y$. On $\{l\le M\le u\}$ the child with the largest drop contributes $e^{tM}$ to the sum in \eqref{eq:p}, and $e^{tM}\ge\int_l^{y}te^{ts}\mathbf 1_{\{s\le M\}}ds$. Hence
+\begin{align*}
+ p_\delta(y,Z)&\ge\int_l^yte^{ts}\,\Pb\big(s\le M\le u,\ W\le e^{tZ}\big)\,ds\\
+ &\ge\int_l^yte^{ts}\Big(\vartheta(s)-\Pb(M>u)-\Pb(W>e^{tZ})\Big)ds .
+\end{align*}
+If $l$ is large, \eqref{eq:hyp2} gives $e^{ts}\vartheta(s)\ge s^{-q}\ge y^{-q}$ for $l\le s\le y$, so the first term contributes at least $t\delta y\cdot y^{-q}$. Since $W\ge e^{tM}$ and $\E W=1$, $\Pb(M>u)\le\Pb(W>e^{tu})\le e^{-tu}$ and $\Pb(W>e^{tZ})\le e^{-tZ}$. The two subtracted terms therefore contribute at most $e^{ty-tu}+e^{ty-tZ}\le2e^{-t\delta y}$, because $Z-y\ge\delta Z\ge\delta y$. For large $y$ this is at most $\frac{t\delta}2y^{1-q}$.
+
+(iii) If $Z$ or $\delta$ increases, then $p_\delta(y,Z)$ does not decrease, so $c_\delta(y,Z)$ does not increase; and the range $[y_*,Z]$ of $y$ grows with $Z$. This gives the monotonicity. By (i), $G_\delta(Z)\le Z/c_*$, so we may take $g_+=2/c_*$. For the lower bound use (ii) with $y=Z/2$. For large $Z$,
+\[
+ c_\delta(Z/2,Z)\le\frac mt\Big(q-2+\frac{\log(2/(t\delta))}{\log(Z/2)}\Big)\le\frac mt(q-1),
+\]
+and since the left side is at least $c_*$, $q>1$. So $G_\delta(Z)\ge g_-Z$ with $g_-=t/(2m(q-1))$.
+
+(iv) Values $y\le y_{**}$ contribute at most $y_{**}/c_*$ to the supremum, which is smaller than $g_-Z$ for large $Z$.
+\end{proof}
+
+For $Z\ge y_*$ let
+\begin{equation}\label{eq:Gamma}
+ \Gamma_\delta(Z)=\frac1\delta\int_1^{1+\delta}G_\delta(vZ)\,dv=\frac1{\delta Z}\int_Z^{(1+\delta)Z}G_\delta(v)\,dv .
+\end{equation}
+
+\begin{lemma}\label{lem:Gamma}
+$\Gamma_\delta$ is nondecreasing, and for $Z\ge Z_\delta$
+\begin{equation}\label{eq:sandwich}
+ G_\delta(Z)\le\Gamma_\delta(Z)\le G_\delta((1+\delta)Z),\qquad g_-Z\le\Gamma_\delta(Z)\le g_+Z .
+\end{equation}
+On $[Z_\delta,\infty)$ it is Lipschitz with a constant that depends on $\delta$.
+\end{lemma}
+
+\begin{proof}
+Monotonicity and the first two inequalities follow from the monotonicity of $G_\delta$; the last two follow from them and Lemma~\ref{lem:G}(iii), since $1+\delta<2$. The second expression in \eqref{eq:Gamma} is locally Lipschitz in $Z$, and at almost every $Z\ge Z_\delta$ its derivative is at least $0$ and at most
+\[
+ \frac{(1+\delta)\,G_\delta((1+\delta)Z)}{\delta Z}\le\frac{(1+\delta)^2g_+}{2\delta}\le\frac{g_+}\delta .\qedhere
+\]
+\end{proof}
+
+\subsection{The functional \texorpdfstring{$\cA$}{A}}
+In this subsection $\Phi$, $\Phi_1$, $\Phi_2$ are positive nondecreasing functions on a half-line. A \emph{trial function} is a function $b$ as in \eqref{eq:A}. If the upper limit in \eqref{eq:A} is less than $a$ and $\Phi(Z)\le gZ$ for large $Z$, then $b(Z)\le agZ$ and $b'(Z)\ge1/a$ for large $Z$; so a trial function with a finite value lies between two multiples of $Z$, and this need not be required separately.
+
+\begin{lemma}\label{lem:A}
+\begin{enumerate}
+\item[(i)] If $\Phi_1\le\Phi_2$ on a half-line, then $\cA(\Phi_1)\ge\cA(\Phi_2)$.
+\item[(ii)] If $r,s>0$ and $\Psi(Z)=r\,\Phi(sZ)$, then $\cA(\Psi)=\cA(\Phi)/\sqrt{rs}$.
+\item[(iii)] If $\Phi(Z)=gZ$ with $g>0$, then $\cA(\Phi)=2/\sqrt g$.
+\item[(iv)] In general, $2\big(\limsup_{Z\to\infty}\Phi(Z)/Z\big)^{-1/2}\le\cA(\Phi)\le2\big(\liminf_{Z\to\infty}\Phi(Z)/Z\big)^{-1/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) is immediate from \eqref{eq:A}. For (ii), if $b$ is a trial function, so is $\tilde b(Z)=\sqrt{r/s}\;b(sZ)$, and
+\[
+ \frac{\tilde b(Z)}{\Psi(Z)}+\frac1{\tilde b'(Z)}=\frac1{\sqrt{rs}}\Big(\frac{b(sZ)}{\Phi(sZ)}+\frac1{b'(sZ)}\Big).
+\]
+The map $b\mapsto\tilde b$ is a bijection of the trial functions.
+
+(iii) The trial function $b(Z)=\sqrt g\,Z$ has the value $2/\sqrt g$. Suppose that some $b$ has a value smaller than $a$, where $0<a<2/\sqrt g$. Let $r(Z)=b(Z)/Z$ and let $\dot r=Zr'(Z)$ be its derivative with respect to $\log Z$. Then $b'=r+\dot r$, and for large $Z$ we have $r/g<a$ and $r+\dot r\ge1/(a-r/g)$. Hence
+\[
+ \dot r\ \ge\ \frac{1-r(a-r/g)}{a-r/g}\ \ge\ \frac{1-a^2g/4}{a}>0,
+\]
+because $r(a-r/g)\le a^2g/4<1$. So $r$ tends to infinity, which contradicts $r<ag$.
+
+(iv) If $g>\limsup\Phi(Z)/Z$, then $\Phi(Z)\le gZ$ for large $Z$, and (i) and (iii) give $\cA(\Phi)\ge2/\sqrt g$. The other bound is proved in the same way.
+\end{proof}
+
+\begin{lemma}\label{lem:compare}
+For $0<\delta<1/8$, $\cA(\Gamma_\delta)\le\cA(G_\delta)\le\sqrt{1+\delta}\;\cA(\Gamma_\delta)$, and $2/\sqrt{g_+}\le\cA(\Gamma_\delta)\le2/\sqrt{g_-}$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:sandwich} and Lemma~\ref{lem:A}(i),(ii), $\cA(G_\delta)\ge\cA(\Gamma_\delta)\ge\cA(G_\delta((1+\delta)\,\cdot\,))=(1+\delta)^{-1/2}\cA(G_\delta)$. The second statement follows from \eqref{eq:sandwich} and Lemma~\ref{lem:A}(iv).
+\end{proof}
+
+The next lemma gives the form in which $\cA$ is used in the proofs. Let $\Phi$ be positive, nondecreasing and Lipschitz on $[Z_\dagger,\infty)$, with $\Phi(Z)\to\infty$. For $a>0$ consider the equation
+\begin{equation}\label{eq:ode}
+ Z'(h)=a-\frac h{\Phi(Z(h))},\qquad h>0,\ Z(h)\ge Z_\dagger .
+\end{equation}
+We call $a$ \emph{viable} for $\Phi$ if \eqref{eq:ode} has a solution on some half-line $[h_0,\infty)$ with $h_0>0$.
+
+\begin{lemma}\label{lem:ode}
+\begin{enumerate}
+\item[(i)] A solution $Z$ of \eqref{eq:ode} on a half-line satisfies $Z'>0$ everywhere and $Z(h)\to\infty$.
+\item[(ii)] Every $a>\cA(\Phi)$ is viable, and every viable $a$ satisfies $a\ge\cA(\Phi)$.
+\item[(iii)] Let $0<a<\cA(\Phi)$, let $0<\kappa<a$, and let $h_0>0$ satisfy $\kappa h_0\ge Z_\dagger$. Then the solution of \eqref{eq:ode} with $Z(h_0)=ah_0$ satisfies $Z(h)=\kappa h$ for some finite $h>h_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The right side of \eqref{eq:ode} is continuous, and locally Lipschitz in $Z$, so solutions with given initial values are unique and the usual comparison with sub- and supersolutions holds.
+
+(i) Suppose $Z'(h_1)\le0$ and put $z_1=Z(h_1)$. Then $a-h/\Phi(z_1)\le0$ for $h\ge h_1$, so the constant function $z_1$ is a supersolution on $[h_1,\infty)$ and $Z(h)\le z_1$ there. As $\Phi$ is nondecreasing, $Z'(h)\le a-h/\Phi(z_1)\to-\infty$, and $Z$ leaves $[Z_\dagger,\infty)$ in finite time, a contradiction. So $Z'>0$. If $Z$ were bounded by $z_1$, the same inequality would give the same contradiction.
+
+(ii) Let $Z$ be a solution on $[h_0,\infty)$. By (i) it has a $C^1$ inverse function $b$ on a half-line, with $b'(Z(h))=1/Z'(h)$, and \eqref{eq:ode} says that $b/\Phi+1/b'=a$. So $\cA(\Phi)\le a$. Conversely let $a>\cA(\Phi)$. There are a trial function $b$ and $Z_1>Z_\dagger$ with $b/\Phi+1/b'\le a$ on $[Z_1,\infty)$. Then $b'\ge1/a$, so $b$ maps $[Z_1,\infty)$ onto $[h_1,\infty)$ with $h_1=b(Z_1)$, and its inverse $\check Z$ satisfies $\check Z'(h)=1/b'(\check Z(h))\le a-h/\Phi(\check Z(h))$. So $\check Z$ is a subsolution. The solution $Z$ of \eqref{eq:ode} with $Z(h_1)=\check Z(h_1)$ satisfies $Z\ge\check Z\ge Z_1$ and $Z'\le a$ as long as it exists; therefore it exists on $[h_1,\infty)$.
+
+(iii) Otherwise $Z(h)>\kappa h\ge Z_\dagger$ as long as the solution exists. Since $Z'<a$, also $Z(h)\le ah$. The solution then exists on $[h_0,\infty)$, and $a$ is viable, which contradicts (ii).
+\end{proof}
+
+\subsection{The many-to-one formula with weights}
+For a particle $u$ write $W_u$ for the weight of its litter. Under a probability measure $\Ph$ let $(X_j,W_j)_{j\ge1}$ be independent pairs with the common law
+\[
+ \Eh\big[f(X_1,W_1)\big]=\E\Big[\sum_ie^{-tX_i}f(X_i,W)\Big],\qquad f\ge0\text{ measurable},
+\]
+which is a probability law because $\E W=1$. (The $X_i$ on the right are the displacements in one litter.) Under $\Ph$ the variable $X_1$ has law $\nu$, and
+\begin{equation}\label{eq:pmark}
+ p_\delta(y,Z)=\Ph\big((1-\delta)y\le-X_1\le(1+\delta)y,\ W_1\le e^{tZ}\big).
+\end{equation}
+Let $S_n=X_1+\dots+X_n$. In words, $W_j$ is the weight of the litter from which the $j$th step is taken. Since the child with displacement $X_i$ contributes $e^{-tX_i}$ to the weight of its litter, $-X_j\le t^{-1}\log W_j$ under $\Ph$.
+
+\begin{lemma}\label{lem:mto}
+For $n\ge1$ and every measurable $f\ge0$,
+\[
+ \E\Big[\sum_{|u|=n}e^{-tV(u)}f\big((V(u_j)-V(u_{j-1}),W_{u_{j-1}})_{1\le j\le n}\big)\Big]=\Eh\big[f\big((X_j,W_j)_{1\le j\le n}\big)\big].
+\]
+\end{lemma}
+
+\begin{proof}
+This is \cite[Lemma~2.1]{ShmBounds}, for functions of the displacement and the weight only; without the weights it is the many-to-one formula \cite[Theorem~1.1]{Shi15}, and with them it is implicit in the spine constructions of Lyons~\cite{Lyo97} and of Biggins and Kyprianou~\cite{BK04}. For $n=1$ it is the definition of $\Ph$. The step from $n$ to $n+1$ follows by conditioning on the litter of the root and applying the case $n$ to the subtrees of its children, which are independent copies of the whole process.
+\end{proof}
+
+In particular $\E\sum_{|u|=n}f=\Eh[e^{tS_n}f]$ for $f$ as in the lemma.
+
+\subsection{Growth of \texorpdfstring{$H$}{H}}
+We regard $H(x)=\sqrt{x\log x}$ as a function of real $x\ge2$. From $H'(x)=(\log x+1)/(2H(x))$ and $\log H(x)=\frac12(\log x+\log\log x)$ we get $H'(x)H(x)/\log H(x)\to1$. Consequently, if $0<C'<C''$ are fixed and $C'H(x)\le k\le C''H(x)$, then
+\begin{equation}\label{eq:clock}
+ H(x+k)-H(x)=(1+o(1))\,\frac k{H(x)}\,\log H(x)\qquad(x\to\infty),
+\end{equation}
+uniformly in such $k$, since $H(x')/H(x)\to1$ uniformly for $x\le x'\le x+k$.
+
+\section{The lower bound}\label{sec:lower}
+
+This section bounds $a_1$ from below. We estimate the probability that the tilted walk follows a prescribed corridor and count the particles that do so.
+
+\begin{proposition}\label{prop:lower}
+For every $\delta\in(0,1/8)$, $a_1\ge\cA(\Gamma_\delta)$.
+\end{proposition}
+
+Fix $\delta$ in this section and write $\Phi=\Gamma_\delta$.
+
+\subsection{The cost of a constrained path}
+Let $a>0$, let $n_0\ge2$ be an integer, $h_0=H(n_0)$, and let $Z$ be a $C^1$ function on an interval $[h_0,h_1]$. For $n\ge n_0$ with $H(n)\le h_1$ let $E_n$ be the event that for all $n_0\le j<n$
+\begin{equation}\label{eq:En}
+ aH(j)-Z(H(j))\le S_j\le aH(j)\qquad\text{and}\qquad W_{j+1}\le e^{tZ(H(j))} .
+\end{equation}
+Nothing is required of the steps before generation $n_0$, except through $S_{n_0}$. We call $Z$ admissible for the constants $\kappa_0,\kappa_1,\kappa_2>0$ if $\kappa_0h\le Z(h)\le\kappa_1h$ and $|Z'(h)|\le\kappa_2$ on $[h_0,h_1]$.
+
+\begin{proposition}\label{prop:cost}
+For all $\varepsilon,\kappa_0,\kappa_1,\kappa_2>0$ there is $N$, which depends on these constants, on $a$, on $\delta$ and on the reproduction law only, such that for every $n_0\ge N$, every $h_1$, every admissible $Z$ on $[h_0,h_1]$ and every $n\ge n_0$ with $H(n)\le h_1$,
+\begin{equation}\label{eq:cost}
+ \Ph(E_n)\le\exp\Big(-t\int_{h_0}^{H(n)}\frac h{\Phi(Z(h))}\,dh+\varepsilon H(n)\Big).
+\end{equation}
+\end{proposition}
+
+The point of the statement is that $N$ depends neither on the curve $Z$ nor on $n$, and that the ratio $H(n)/h_0$ is not bounded.
+
+\begin{proof}
+We cut the path into blocks of duration about $Rh$ at height $h$, bound the probability of each block, and multiply the bounds. All thresholds for ``large $h$'' below depend only on the constants listed in the proposition and on parameters chosen as functions of them.
+
+\emph{Blocks.} Let $R\ge1$ be a constant to be chosen, and set $r_0=n_0$, $h_i=H(r_i)$, $r_{i+1}=r_i+\lfloor Rh_i\rfloor$. The block from $r_i$ to $r_{i+1}$ is complete if $r_{i+1}\le n-1$. Fix a complete block, write $h=h_i$ and $k=\lfloor Rh_i\rfloor$, and let
+\[
+ \bar Z=\max_{r_i\le j<r_{i+1}}Z(H(j)),\qquad\theta=\frac{t\,h}{m\,\Phi(\bar Z)} .
+\]
+By \eqref{eq:clock}, $H(r_{i+1})-h=(1+o(1))R\log h$. Hence for large $h$ we have $\kappa_0h\le\bar Z\le2\kappa_1h$, and \eqref{eq:sandwich} gives
+\begin{equation}\label{eq:theta}
+ 0<\theta_-\le\theta\le\theta_+<\infty,\qquad\theta_-=\frac t{2mg_+\kappa_1},\quad\theta_+=\frac t{mg_-\kappa_0}.
+\end{equation}
+On $E_n$ the displacement over the block is at most $aH(r_{i+1})-ah+Z(h)\le\kappa_3h$, where $\kappa_3=\kappa_1+1$ does not depend on $R$, provided $h$ is large depending on $R$. So $E_n$ is contained in the event $\mathcal B_i$ that
+\[
+ \sum_{r_i<j\le r_{i+1}}X_j\le\kappa_3h\qquad\text{and}\qquad W_j\le e^{t\bar Z}\ \text{ for }r_i<j\le r_{i+1}.
+\]
+The events $\mathcal B_i$ of different blocks depend on disjoint sets of the independent pairs $(X_j,W_j)$. We claim: for every $\varepsilon_1>0$ one can choose $R$ such that for all large $h$
+\begin{equation}\label{eq:block}
+ \Ph(\mathcal B_i)\le h^{-(m\theta-2\varepsilon_1)R}.
+\end{equation}
+
+\emph{Choice of parameters.} For $B>0$ let $m_B=\Eh\min(X_1,B)$, which increases to $m$ as $B\to\infty$. First choose $B$ large and $\eta,\chi\in(0,1)$, $\zeta\in(0,\delta)$ small, with $m_B>\eta$ and
+\[
+ \theta_+\Big(m-\frac{(1-\chi)(m_B-\eta)}{(1+\zeta)^2}\Big)\le\frac{\varepsilon_1}2 ,
+\]
+and then $R$ with $\theta_+\kappa_3\le\varepsilon_1R/4$. Let $v=\min(\beta,2)\in(1,2]$, and put
+\[
+ \ell=\frac{m\theta_+}\eta,\qquad\eta_0=\frac{v-1}{2\ell}.
+\]
+Let $U_j=m_B-\min(X_j,B)$. Then $\Eh U_j=0$ and $\Eh|U_j|^v<\infty$. On $\mathcal B_i$ we have $\sum\min(X_j,B)\le\kappa_3h$, so, all sums being over the block,
+\begin{equation}\label{eq:excess}
+ \sum_jU_j\ge m_Bk-\kappa_3h .
+\end{equation}
+
+\emph{Small values of $U_j$.} Let $\bar U_j=\min(U_j,\eta_0h)$. For real $x$ and $v\in[1,2]$ we have $e^x\le1+x+|x|^ve^{\max(x,0)}$: for $|x|\le1$ use the Taylor remainder $\frac{x^2}2e^{\max(x,0)}$; for $x>1$ it follows from $e^x\le x^ve^x$; and for $x<-1$ from $e^x-1-x\le|x|\le|x|^v$. Take $x=s\bar U_j$ with $s=\ell\log h/h$. Then $x\le\ell\eta_0\log h$, $|\bar U_j|\le|U_j|$ and $\Eh\bar U_j\le0$, so
+\[
+ \Eh e^{s\bar U_j}\le1+s^v\,h^{\ell\eta_0}\,\Eh|U_1|^v .
+\]
+By Markov's inequality, and since $k\le Rh$ and $\ell\eta_0=(v-1)/2$,
+\[
+ \Ph\Big(\sum_j\bar U_j>\eta k\Big)\le\exp\Big(-s\eta k+R\,\ell^v(\log h)^vh^{1-v+(v-1)/2}\,\Eh|U_1|^v\Big)\le2h^{-\ell\eta R}=2h^{-m\theta_+R}
+\]
+for large $h$, where we used $s\eta k\ge\ell\eta(R-1/h)\log h$ and $v>1$.
+
+\emph{Large values of $U_j$.} On $\mathcal B_i\cap\{\sum_j\bar U_j\le\eta k\}$, \eqref{eq:excess} yields
+\begin{equation}\label{eq:largesum}
+ \sum_{j:\,U_j>\eta_0h}U_j\ \ge\ \sum_j(U_j-\bar U_j)\ \ge\ (m_B-\eta)k-\kappa_3h .
+\end{equation}
+Suppose $U_j>\eta_0h$ and $h$ is large. Then $X_j<0$ and $-X_j=U_j-m_B\ge\eta_0h/2$. On $\mathcal B_i$, moreover, $-X_j\le t^{-1}\log W_j\le\bar Z\le2\kappa_1h$. Let $y_l=\frac12\eta_0h(1+\zeta)^l$ for $l=0,1,\dots$, and let $\mathcal L$ be the set of $l$ with $y_l\le\bar Z$. The number of elements of $\mathcal L$ is bounded by a constant that does not depend on $h$. Let $T_l$ be the number of $j$ in the block with
+\[
+ y_l\le-X_j<(1+\zeta)y_l\qquad\text{and}\qquad W_j\le e^{t\bar Z}.
+\]
+On $\mathcal B_i$ every $j$ with $U_j>\eta_0h$ is counted in exactly one $T_l$ with $l\in\mathcal L$, and then $U_j\le m_B+(1+\zeta)y_l\le(1+\zeta)^2y_l$ for large $h$, because $y_l\ge\eta_0h/2$. Therefore \eqref{eq:largesum} gives
+\begin{equation}\label{eq:N}
+ \sum_{l\in\mathcal L}\frac{y_l}hT_l\ \ge\ D:=\frac{(m_B-\eta)k/h-\kappa_3}{(1+\zeta)^2}.
+\end{equation}
+
+For $l\in\mathcal L$ and large $h$ we have $y_*\le y_l\le\bar Z$, so the definition \eqref{eq:G} and \eqref{eq:sandwich} give $y_l/c_\delta(y_l,\bar Z)\le G_\delta(\bar Z)\le\Phi(\bar Z)$. Since $\zeta<\delta$, the interval $[y_l,(1+\zeta)y_l)$ is contained in the window of $p_\delta(y_l,\bar Z)$. By \eqref{eq:pmark} and \eqref{eq:c}, the probability that a given $j$ is counted in $T_l$ is at most
+\[
+ p_\delta(y_l,\bar Z)=y_l^{-1-(t/m)c_\delta(y_l,\bar Z)}\le y_l^{-1-(t/m)y_l/\Phi(\bar Z)}=y_l^{-1-\theta y_l/h}\le \bar Ch^{-1-\theta y_l/h},
+\]
+where $\bar C$ does not depend on $h$ and $l$, because $y_l/h\in[\eta_0/2,2\kappa_1]$ and $\theta\le\theta_+$. Let $w=(1-\chi)\theta$. The pairs $(X_j,W_j)$ are independent and each $j$ is counted at most once, so
+\[
+ \Eh\,h^{w\sum_{l\in\mathcal L}(y_l/h)T_l}\le\Big(1+\sum_{l\in\mathcal L}h^{wy_l/h}\,\bar Ch^{-1-\theta y_l/h}\Big)^k\le\exp\Big(R\bar C\sum_{l\in\mathcal L}h^{-\chi\theta y_l/h}\Big)\le2
+\]
+for large $h$, because $\theta y_l/h\ge\theta_-\eta_0/2$. This expectation involves no conditioning on $E_n$ or $\mathcal B_i$. By \eqref{eq:N} and Markov's inequality,
+\[
+ \Ph(\mathcal B_i)\le2h^{-m\theta_+R}+2h^{-wD}.
+\]
+Since $k/h\ge R-1/h$, the choice of the parameters gives
+\[
+ wD\ \ge\ \theta R\,\frac{(1-\chi)(m_B-\eta)}{(1+\zeta)^2}-\theta\kappa_3-\frac{\theta m_B}h\ \ge\ m\theta R-\frac{\varepsilon_1R}2-\frac{\varepsilon_1R}4-\frac{\theta_+m}h\ \ge\ (m\theta-\varepsilon_1)R
+\]
+for large $h$. As $4\le h^{\varepsilon_1R}$ for large $h$, \eqref{eq:block} follows.
+
+\emph{Summation.} Let $I$ be the number of complete blocks. By independence and \eqref{eq:block}, applied with $\varepsilon_1=\varepsilon/8$ and with $n_0$ so large that it holds in all blocks,
+\begin{equation}\label{eq:prod}
+ \Ph(E_n)\le\exp\Big(-\sum_{i<I}(m\theta_i-2\varepsilon_1)R\log h_i\Big),\qquad m\theta_i=\frac{t\,h_i}{\Phi(\bar Z_i)},
+\end{equation}
+where the index $i$ marks the quantities of the $i$th block. For $h\in[h_i,h_{i+1}]$, $|Z(h)-\bar Z_i|\le\kappa_2(h_{i+1}-h_i)$, and by Lemma~\ref{lem:Gamma} $\Phi$ is Lipschitz with constant $C(\delta)$ and at least $g_-\kappa_0h_i$ at the arguments in question. Thus
+\[
+ \Big|\frac h{\Phi(Z(h))}-\frac{h_i}{\Phi(\bar Z_i)}\Big|\le\frac{h_{i+1}-h_i}{g_-\kappa_0h_i}+\frac{h_iC(\delta)\kappa_2(h_{i+1}-h_i)}{(g_-\kappa_0h_i)^2},
+\]
+which is $O(\log h_i/h_i)$. Together with $h_{i+1}-h_i=(1+o(1))R\log h_i$ and the boundedness of $\theta_i$ this gives, for $n_0$ large,
+\[
+ t\int_{h_i}^{h_{i+1}}\frac h{\Phi(Z(h))}\,dh\le(m\theta_i+\varepsilon_1)R\log h_i\qquad\text{and}\qquad R\log h_i\le2(h_{i+1}-h_i).
+\]
+So the sum in \eqref{eq:prod} is at least $t\int_{h_0}^{h_I}\frac h{\Phi(Z(h))}dh-6\varepsilon_1H(n)$. Finally $n\le r_{I+1}$, so $H(n)-h_I\le2R\log H(n)$, and the integral over $[h_I,H(n)]$ is at most $2R\log H(n)/(g_-\kappa_0)$, which is smaller than $\varepsilon_1H(n)/t$ for $n_0$ large. This proves \eqref{eq:cost} with $7\varepsilon_1<\varepsilon$. If there is no complete block, the last argument alone gives \eqref{eq:cost}.
+\end{proof}
+
+\subsection{First violation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:lower}]
+Let $0<a<a'<\cA(\Phi)$, and let $\kappa=(a'-a)/8$. For large integers $i$ let $h_{(i)}=H(2^i)$ and let $Z_i$ be the solution of $Z'=a'-h/\Phi(Z)$ with $Z_i(h_{(i)})=a'h_{(i)}$. By Lemma~\ref{lem:ode}(iii) there is a first $h^*_i>h_{(i)}$ with $Z_i(h^*_i)=\kappa h^*_i$. On $[h_{(i)},h^*_i]$ we have $\kappa h\le Z_i(h)\le a'h$, and by \eqref{eq:sandwich}
+\[
+ |Z_i'(h)|\le a'+\frac h{g_-\kappa h}=a'+\frac1{g_-\kappa}.
+\]
+So $Z_i$ is admissible for constants that do not depend on $i$. Integrating the equation,
+\begin{equation}\label{eq:identity}
+ \int_{h_{(i)}}^{h}\frac{x\,dx}{\Phi(Z_i(x))}=a'(h-h_{(i)})-Z_i(h)+Z_i(h_{(i)})=a'h-Z_i(h).
+\end{equation}
+Let $N_i\ge2^i$ be the largest integer with $H(N_i)\le h^*_i$. Since $H(x+1)-H(x)\to0$ and $Z_i'$ is bounded uniformly in $i$, $Z_i(H(N_i))\le2\kappa H(N_i)$ for large $i$.
+
+For $2^i\le n\le N_i$ say that a particle $u$ with $|u|=n$ is $i$-good if for all $2^i\le j<n$
+\[
+ aH(j)-Z_i(H(j))\le V(u_j)\le aH(j)\qquad\text{and}\qquad W_{u_j}\le e^{tZ_i(H(j))} .
+\]
+This condition does not involve the litter of $u$. Write $h=H(n)$ and consider the following numbers of particles.
+\begin{itemize}
+\item $\mathcal N^1_{i,n}$ counts the $i$-good $u$ in generation $n$ with $V(u)<ah-Z_i(h)$.
+\item $\mathcal N^2_{i,n}$ counts the $i$-good $u$ in generation $n$ with $V(u)\le ah$ and $W_u>e^{tZ_i(h)}$.
+\item $\mathcal N^3_i$ counts the $i$-good $u$ in generation $N_i$ with $V(u)\le aH(N_i)$.
+\end{itemize}
+Let $\varepsilon=t(a'-a)/4$. By Lemma~\ref{lem:mto}, Proposition~\ref{prop:cost} and \eqref{eq:identity}, for $i$ large and all $n$,
+\[
+ \E\,\mathcal N^1_{i,n}\le e^{t(ah-Z_i(h))}\,\Ph(E_n)\le\exp\big(t(ah-Z_i(h))-t(a'h-Z_i(h))+\varepsilon h\big)=e^{-3\varepsilon h} .
+\]
+The litter of $u$ is independent of the first $n$ generations, and $\Pb(W>e^{tz})\le e^{-tz}$ because $\E W=1$. Hence
+\[
+ \E\,\mathcal N^2_{i,n}\le e^{tah}\,\Ph(E_n)\,e^{-tZ_i(h)}\le e^{-3\varepsilon h},
+\]
+with the same bound for the same reason: the factor $e^{-tZ_i(h)}$, which came from the position before, now comes from the weight. In the last case, with $h=H(N_i)$,
+\[
+ \E\,\mathcal N^3_i\le e^{tah}\exp\big(-t(a'h-Z_i(h))+\varepsilon h\big)\le\exp\big(-t(a'-a-2\kappa)h+\varepsilon h\big)=e^{-2\varepsilon h}.
+\]
+For given $n$ there are at most $1+\log_2n$ values of $i$ with $2^i\le n$, and $\sum_n(1+\log_2n)e^{-3\varepsilon H(n)}<\infty$; also $\sum_ie^{-2\varepsilon H(2^i)}<\infty$. By the Borel--Cantelli lemma, almost surely all the numbers $\mathcal N^1_{i,n}$, $\mathcal N^2_{i,n}$ ($2^i\le n\le N_i$) and $\mathcal N^3_i$ vanish for all large $i$.
+
+On this event let $\xi$ be an infinite ray with $V(\xi_n)\le aH(n)$ for all $n\ge n_1$, and take $i$ large with $2^i\ge n_1$. The particle $\xi_{2^i}$ is $i$-good, the condition being empty. If $\xi_n$ is $i$-good and $2^i\le n<N_i$, then $\mathcal N^1_{i,n}=0$ gives $V(\xi_n)\ge aH(n)-Z_i(H(n))$ and $\mathcal N^2_{i,n}=0$ gives $W_{\xi_n}\le e^{tZ_i(H(n))}$, so $\xi_{n+1}$ is $i$-good. By induction $\xi_{N_i}$ is $i$-good, and it is counted by $\mathcal N^3_i$, a contradiction. So almost surely every infinite ray satisfies $V(\xi_n)>aH(n)$ for infinitely many $n$, and its upper limit is at least $a$. By Theorem~A, $a_1\ge a$. Now let $a$ increase to $\cA(\Phi)$.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+\begin{proposition}\label{prop:upper}
+There are $\delta_1\in(0,1/8)$ and $K_1<\infty$, which depend only on the reproduction law, such that $a_1\le\cA(\Gamma_\delta)+K_1\delta$ for $0<\delta\le\delta_1$.
+\end{proposition}
+
+In this section $C_1,C_2,\dots$ and $\lambda_-,\lambda_+$ are positive constants that depend only on the reproduction law. The number $\delta_1$ is chosen at the end of a finite list of requirements, each of the form ``$\delta_1$ is smaller than a positive constant depending only on the law''. For a fixed $\delta\le\delta_1$ we use thresholds that may depend on $\delta$. In particular the construction starts at a generation $n_0$ which is large depending on $\delta$ and on the slope $a$ below, and we absorb terms of lower order into $\delta h$: for instance, $C(\delta)\log h\le\delta h$ for $h\ge H(n_0)$.
+
+\subsection{The curve, the drop sizes and the blocks}\label{ss:curve}
+Fix $\delta\le\delta_1$, write $\Phi=\Gamma_\delta$, and choose $a$ with $\cA(\Phi)<a\le\cA(\Phi)+\delta$. By Lemma~\ref{lem:compare}, $a\le a_{\max}:=2/\sqrt{g_-}+1$. By Lemma~\ref{lem:ode}(ii),(i) there is a solution $Z$ of $Z'=a-h/\Phi(Z)$ on some half-line $[h_*,\infty)$, with $Z'>0$ and $Z\to\infty$. The equation gives $h<a\Phi(Z(h))\le a_{\max}g_+Z(h)$ for large $h$, and $Z'\le a$. So for large $h$
+\begin{equation}\label{eq:Zbounds}
+ \frac h{a_{\max}g_+}\le Z(h)\le(a_{\max}+1)h .
+\end{equation}
+The \emph{floor} is $F(h)=ah-Z(h)$. It satisfies
+\begin{equation}\label{eq:floor}
+ F'(h)=\frac h{\Phi(Z(h))}\in(0,a),\qquad F(h)\ge F(h_*).
+\end{equation}
+
+\emph{Drop sizes.} For $h\ge h_*$ let $Q(h)=(1+\delta)Z(h)$. By \eqref{eq:sandwich} and \eqref{eq:G}, $\Phi(Z(h))\le G_\delta(Q(h))=\sup_{y_*\le y\le Q(h)}y/c_\delta(y,Q(h))$. So there is $y=y(h)\in[y_*,Q(h)]$ with
+\begin{equation}\label{eq:choice}
+ \frac{y(h)}{c_\delta(y(h),Q(h))}\ge(1-\delta)\,\Phi(Z(h)).
+\end{equation}
+Since $c_\delta\ge c_*$, $\Phi(Z)\ge g_-Z$, $y(h)\le2Z(h)$ and \eqref{eq:Zbounds}, there are $\lambda_-,\lambda_+$ with
+\begin{equation}\label{eq:ybounds}
+ \lambda_-h\le y(h)\le\lambda_+h,\qquad c_\delta(y(h),Q(h))\le\frac{2Z(h)}{(1-\delta)g_-Z(h)}\le\frac3{g_-}\qquad\text{for large }h.
+\end{equation}
+
+\emph{The clock.} For $i\ge0$ let $h_i=H(n_i)$, $y_i=y(h_i)$, $Q_i=Q(h_i)$, $\varsigma_i=c_\delta(y_i,Q_i)$,
+\[
+ k_i=\lfloor y_i/m\rfloor,\qquad n_{i+1}=n_i+k_i .
+\]
+With $n_0$ large, \eqref{eq:clock} and \eqref{eq:ybounds} give
+\begin{equation}\label{eq:dh}
+ h_{i+1}-h_i=(1+o(1))\frac{y_i}{mh_i}\log h_i\in\Big[\frac{\lambda_-}{2m}\log h_i,\ \frac{2\lambda_+}m\log h_i\Big],
+\end{equation}
+where $o(1)$ tends to $0$ as $n_0\to\infty$, uniformly in $i$. Hence $h_i\ge h_0+i\,\frac{\lambda_-}{2m}\log h_0$, and in particular $i\le2mh_i/(\lambda_-\log h_0)$, so that
+\begin{equation}\label{eq:i}
+ C(\delta)\,i\le\delta h_i\quad\text{for all }i\ge0,\text{ if }n_0\text{ is large}.
+\end{equation}
+
+\emph{Peaks.} Let $\sigma\in(0,1]$; it will be chosen as a constant multiple of $\delta$ in Section~\ref{ss:second}. Put
+\[
+ P_i=(a+\sigma)h_i,\qquad\lambda_0=\lambda_++2,\qquad J_i=[P_i-\lambda_0\delta h_i,\ P_i+\lambda_0\delta h_i].
+\]
+By \eqref{eq:dh}, $0\le P_{i+1}-P_i\le\delta h_i$ for $n_0$ large.
+
+\emph{Legal blocks.} A block with index $i$ starts at a particle at a position $x\in J_i$ and lasts
+\begin{equation}\label{eq:duration}
+ k_i(x)=1+\Big\lfloor\frac{y_i+P_{i+1}-x}m\Big\rfloor
+\end{equation}
+generations. The duration depends on the starting position, but it is the same for all descendants of the starting particle. Since $|P_{i+1}-x|\le(1+\lambda_0)\delta h_i$, there are $C_1\ge1$ and $C_2$ such that, for $\delta_1\le\lambda_-/(8mC_1)$ and $n_0$ large,
+\begin{equation}\label{eq:k}
+ |k_i(x)-k_i|\le C_1\delta h_i,\qquad\frac{\lambda_-}{2m}h_i\le k_i(x)\le C_2h_i,\qquad\delta h_i<k_i(x)-1.
+\end{equation}
+
+Consider a path $w^0,w^1,\dots,w^{j}$ of successive descendants, with $w^0$ at $x\in J_i$ and $j\le k_i(x)$. Its step from $w^{l-1}$ to $w^l$ is \emph{ordinary} if $W_{w^{l-1}}\le e^{\delta h_i}$. It is \emph{exceptional} if
+\[
+ W_{w^{l-1}}\le e^{tQ_i}\qquad\text{and}\qquad(1-\delta)y_i\le V(w^{l-1})-V(w^l)\le(1+\delta)y_i .
+\]
+An exceptional step forces $W_{w^{l-1}}\ge e^{t(1-\delta)y_i}\ge e^{\frac78t\lambda_-h_i}$, which exceeds $e^{\delta h_i}$ if $\delta_1<\frac78t\lambda_-$. So no step is of both kinds. The path is \emph{feasible} if
+\begin{itemize}
+\item every step is ordinary or exceptional, and at most one step is exceptional;
+\item an exceptional step can occur only among the first $\lfloor\delta h_i\rfloor$ steps, and if $j\ge\lfloor\delta h_i\rfloor$, then one of these steps is exceptional;
+\item if $S'_0=0,S'_1,S'_2,\dots$ are the successive partial sums of the displacements in the ordinary steps, then $|S'_l-ml|\le\delta h_i$ for all $l$ that occur.
+\end{itemize}
+The path is \emph{legal} if it is feasible and $j=k_i(x)$. Every initial piece of a feasible path is feasible.
+
+\begin{lemma}\label{lem:positions}
+There is $C_3$ such that, for $\delta\le\delta_1$ and $n_0$ large, the following hold for every $i$ and every feasible path in block $i$ that ends in a particle $w$.
+\begin{enumerate}
+\item[(i)] $P_i-Q_i-C_3\delta h_i\le V(w)\le P_i+C_3\delta h_i$.
+\item[(ii)] If the path contains no exceptional step, then $V(w)\ge P_i-C_3\delta h_i$.
+\item[(iii)] If the path is legal, then $V(w)\in J_{i+1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $x\in J_i$ be the starting position and $j$ the length of the path. If there is no exceptional step, then $j\le\delta h_i$ and $V(w)=x+S'_j$ with $-\delta h_i\le S'_j\le mj+\delta h_i\le(m+1)\delta h_i$. This gives (ii) and the upper bound in (i) in this case, with $C_3=\lambda_0+m+1$.
+
+If there is an exceptional step, let $d$ be the size of its drop. Then $V(w)=x+S'_{j-1}-d$. Since the weight of a litter is at least $e^{td}$ if a drop of size $d$ occurs in it, $d\le Q_i$. With $S'_{j-1}\ge-\delta h_i$ this gives the lower bound in (i). For the upper bound, $S'_{j-1}\le m(k_i(x)-1)+\delta h_i$, and by \eqref{eq:duration} $m(k_i(x)-1)\le y_i+P_{i+1}-x$. As $d\ge(1-\delta)y_i$ and $y_i\le\lambda_+h_i$,
+\[
+ V(w)\le P_{i+1}+\delta y_i+\delta h_i\le P_i+(\lambda_++2)\delta h_i .
+\]
+
+(iii) For $j=k_i(x)$, \eqref{eq:duration} gives $m(j-1)=y_i+P_{i+1}-x-r$ with $0\le r<m$. So $V(w)-P_{i+1}=(y_i-d)-r+(S'_{j-1}-m(j-1))$ has absolute value at most $\lambda_+\delta h_i+m+\delta h_i\le\lambda_0\delta h_i\le\lambda_0\delta h_{i+1}$.
+\end{proof}
+
+By (iii), the ends of legal blocks are admissible starting points for the next block: the error made by the drop within its window is not carried further, because the duration of the next block takes it into account.
+
+\begin{lemma}\label{lem:mass}
+For $x\in J_i$ let $\pi_i(x)=\E\big[\sum e^{-t(V(w)-x)}\big]$, where the process starts from one particle at $x$ and the sum runs over the ends $w$ of legal paths in block $i$. If $\delta\le\delta_1$ and $n_0$ is large, then for all $i$ and all $x\in J_i$
+\[
+ \frac1{\Lambda_i}\le\pi_i(x)\le1,\qquad\text{where}\quad\Lambda_i=\max\Big(1,\frac{4\lambda_+}\delta\,y_i^{(t/m)\varsigma_i}\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $k=k_i(x)$. By Lemma~\ref{lem:mto}, $\pi_i(x)$ is the $\Ph$-probability that the steps $(X_j,W_j)_{1\le j\le k}$, started from $x$, form a legal path; so $\pi_i(x)\le1$. The events that the path is legal with its exceptional step at time $l$, for $1\le l\le\lfloor\delta h_i\rfloor$, are disjoint. For fixed $l$ the exceptional step and the other $k-1$ steps are independent. By \eqref{eq:pmark} the first has probability $p_\delta(y_i,Q_i)=y_i^{-1-(t/m)\varsigma_i}$. The condition on the others has probability at least
+\[
+ 1-k\,\Ph\big(W_1>e^{\delta h_i}\big)-\Ph\Big(\max_{j\le k}|S_j-mj|>\delta h_i\Big).
+\]
+Here $\Ph(W_1>e^{\delta h_i})=\E[W;W>e^{\delta h_i}]\le(\delta h_i)^{-1}\E[W\log_+W;W>e^{\delta h_i}]$, and by \eqref{eq:hyp1} the last expectation tends to $0$. As $k\le C_2h_i$, the second term tends to $0$ as $h_i\to\infty$, uniformly in $x$. The third does so by the strong law of large numbers, since $\max_{j\le k}|S_j-mj|\le\max_{j\le C_2h_i}|S_j-mj|$. So for $n_0$ large the probability in question is at least $\frac12$, and, since $\lfloor\delta h_i\rfloor\ge\delta h_i/2$ and $h_i\ge y_i/\lambda_+$,
+\[
+ \pi_i(x)\ \ge\ \frac{\delta h_i}2\cdot\frac12\cdot y_i^{-1-(t/m)\varsigma_i}\ \ge\ \frac\delta{4\lambda_+}\,y_i^{-(t/m)\varsigma_i}.\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:product}
+Let $\Pi_i=\prod_{j<i}\Lambda_j$. There is $C_4$ such that, for $\delta\le\delta_1$ and $n_0$ large,
+\[
+ \log\Pi_i\le t\,F(h_i)+C_4\delta h_i\qquad\text{for all }i\ge0 .
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:ybounds}, $\log\Lambda_j\le\frac tm\varsigma_j\log h_j+C(\delta)$. The sum of the terms $C(\delta)$ over $j<i$ is at most $t\delta h_i$ by \eqref{eq:i}. By \eqref{eq:choice}, \eqref{eq:dh} and \eqref{eq:floor}, for $n_0$ large,
+\[
+ \frac{\varsigma_j}m\log h_j\le\frac1{1-\delta}\cdot\frac{h_j}{\Phi(Z(h_j))}\cdot\frac{y_j}{mh_j}\log h_j\le\frac{1+\delta}{1-\delta}\,F'(h_j)\,(h_{j+1}-h_j).
+\]
+Next, $\Phi$ is Lipschitz with a constant $C(\delta)$, $Z'\le a$, and $\Phi(Z(h))\ge h/C$. So for $h_j\le h\le h_{j+1}$, $|F'(h)-F'(h_j)|\le C(\delta)(h_{j+1}-h_j)/h_j$, and
+\[
+ F'(h_j)(h_{j+1}-h_j)\le F(h_{j+1})-F(h_j)+C(\delta)\frac{(h_{j+1}-h_j)^2}{h_j}\le F(h_{j+1})-F(h_j)+\delta(h_{j+1}-h_j)
+\]
+for $n_0$ large, by \eqref{eq:dh}. Since $(1+\delta)/(1-\delta)\le1+3\delta$ for $\delta\le1/3$, summation gives
+\[
+ \sum_{j<i}\frac{\varsigma_j}m\log h_j\le(1+3\delta)\big(F(h_i)-F(h_0)+\delta h_i\big)\le F(h_i)-F(h_0)+3a\delta h_i+2\delta h_i ,
+\]
+where we used $0\le F(h_i)-F(h_0)\le ah_i$. Finally $-F(h_0)\le|F(h_*)|\le\delta h_0$ by \eqref{eq:floor}, for $n_0$ large. This proves the lemma with $C_4=t(3a_{\max}+4)$.
+\end{proof}
+
+The bound $F(h_0)\ge F(h_*)$ is what allows the start of the construction to be moved to a large $n_0$ without spoiling the estimate. Sudden changes of $y_i$ from one block to the next do not matter, since only $F$ enters the result.
+
+\subsection{The normalized tree and its second moment}\label{ss:second}
+Start the branching random walk from one particle at position $P_0$ instead of $0$. Let $\ZZ_0$ consist of the root, and let $\ZZ_{j+1}$ be the set of ends of legal paths of block $j$ that start at particles of $\ZZ_j$. By Lemma~\ref{lem:positions}(iii), the particles of $\ZZ_j$ are at positions in $J_j$. By induction no particle of $\ZZ_j$ is an ancestor of another one, since descendants of one starting particle have the same duration $k_j(x)$. A particle $u\in\ZZ_j$ has exactly one ancestor $u^{(i)}\in\ZZ_i$ for each $i\le j$. Different particles of $\ZZ_j$ may belong to different generations. Put
+\[
+ \omega(u)=e^{-t(V(u)-P_0)}\prod_{i<j}\pi_i\big(V(u^{(i)})\big)^{-1}\quad(u\in\ZZ_j),\qquad Y_j=\sum_{u\in\ZZ_j}\omega(u).
+\]
+
+Whether a given label $u$ of the Ulam--Harris tree belongs to $\ZZ_j$, and the value of $\omega(u)$, depend only on the litters of the strict ancestors of $u$. The subtree rooted at $u$ is independent of these litters and is a copy of the whole process, shifted by $V(u)$. We use this for each fixed label and sum over the labels; all summands are nonnegative.
+
+\begin{lemma}\label{lem:second}
+$\E Y_j=1$ for all $j$. There are $C_5,C_6$ such that for $\sigma=C_6\delta$, $\delta\le\delta_1$ and $n_0$ large, $\sup_j\E Y_j^2<\infty$.
+\end{lemma}
+
+The value of the supremum depends on $n_0$ and is in general very large, of order up to $e^{Ch_0}$; for the argument it only has to be finite.
+
+\begin{proof}
+\emph{First moment.} Given that $u\in\ZZ_j$, the expected sum of $\omega(u')$ over the $u'\in\ZZ_{j+1}$ that descend from $u$ is $\omega(u)\,\pi_j(V(u))^{-1}\pi_j(V(u))=\omega(u)$. Hence $\E Y_{j+1}=\E Y_j$, and $\E Y_0=1$. More generally, for $j\ge i$ the expected sum of $\omega(u')$ over the $u'\in\ZZ_j$ that descend from $u\in\ZZ_i$, given the litters of the strict ancestors of $u$, is $\omega(u)$.
+
+\emph{Particles inside a block.} Say that a particle $w$ is feasible at age $r$ in block $i$ if it is the end of a feasible path of length $r<k_i(V(u))$ that starts at some $u\in\ZZ_i$. Then $u$ is unique. We extend $\omega$ to these particles by
+\[
+ \omega(w)=\omega(u)\,e^{-t(V(w)-V(u))}=e^{-t(V(w)-P_0)}\prod_{l<i}\pi_l\big(V(u^{(l)})\big)^{-1}\le\Pi_i\,e^{-t(V(w)-P_0)},
+\]
+by Lemma~\ref{lem:mass}. For fixed $i$ and $r$,
+\begin{equation}\label{eq:age}
+ \E\sum_{w\text{ feasible at age }r\text{ in block }i}\omega(w)\le\E Y_i=1,
+\end{equation}
+because, given that $u\in\ZZ_i$, the expected sum of $e^{-t(V(w)-V(u))}$ over all descendants $w$ of $u$ in the $r$th generation after $u$ is $1$.
+
+\emph{Descendants through a given child.} Let $w$ be feasible in block $i<j$, and let $w'$ be a child of $w$ with displacement $X$. Let $\mathbf 1_{w'}$ be the indicator that the path to $w'$ is again feasible, or legal. Given the litters of $w$ and of its ancestors, the expected sum of $\omega(u)$ over the $u\in\ZZ_j$ that descend from $w'$ or equal $w'$ is at most
+\begin{equation}\label{eq:child}
+ \Lambda_i\,\omega(w)\,e^{-tX}\,\mathbf 1_{w'} .
+\end{equation}
+Indeed, by the first part of the proof we may replace $\ZZ_j$ by $\ZZ_{i+1}$. For $u'\in\ZZ_{i+1}$ that descends from $w'$ or equals $w'$, $\omega(u')=\pi_i(V(u))^{-1}\,\omega(w)\,e^{-t(V(u')-V(w))}$, where $u\in\ZZ_i$ is the start of the block; $\pi_i(V(u))^{-1}\le\Lambda_i$; and the expected sum of $e^{-t(V(u')-V(w'))}$ over all descendants of $w'$ in one fixed generation is $1$.
+
+\emph{Pairs.} Let $u\ne v$ be in $\ZZ_j$ and let $w$ be their last common ancestor. As neither of $u,v$ is an ancestor of the other, $w$ is a strict ancestor of both, and there is exactly one $i<j$ such that $w$ is feasible in block $i$. The particles $u,v$ descend from, or equal, different children $w'\neq w''$ of $w$. Given the litters of $w$ and its ancestors, the subtrees of $w'$ and $w''$ are independent. By \eqref{eq:child},
+\begin{equation}\label{eq:pairs}
+ \E\sum_{u\ne v}\omega(u)\omega(v)\le\E\sum_{i<j}\ \sum_{w\text{ feasible in block }i}\Lambda_i^2\,\omega(w)^2\sum_{w'\ne w''}e^{-tX_{w'}-tX_{w''}}\mathbf 1_{w'}\mathbf 1_{w''},
+\end{equation}
+where $X_{w'}$ is the displacement of $w'$ from $w$. The inner sum depends on the litter of $w$, which is independent of $\omega(w)$ and of the path to $w$. Since the type of a step is determined by the weight of the litter and by the size of the drop, and the weights in the two types are separated by $e^{\delta h_i}$, there are two cases.
+
+If $W_w\le e^{\delta h_i}$, only ordinary steps are possible, and the inner sum is at most $W_w^2$. We have $\E[W^2;W\le e^{\delta h_i}]\le e^{\delta h_i}\E W=e^{\delta h_i}$. By Lemma~\ref{lem:positions}(i), $\omega(w)\le\Pi_i\exp(t P_0-tP_i+tQ_i+tC_3\delta h_i)$.
+
+If $W_w>e^{\delta h_i}$, only exceptional steps are possible. They require $W_w\le e^{tQ_i}$, and the path to $w$ must not yet contain an exceptional step. Now $\E[W^2;W\le e^{tQ_i}]\le e^{tQ_i}$, and by Lemma~\ref{lem:positions}(ii) $\omega(w)\le\Pi_i\exp(tP_0-tP_i+tC_3\delta h_i)$.
+
+In both cases the product of the bound for the expected inner sum and the bound for one factor $\omega(w)$ is at most
+\[
+ \Pi_i\exp\big(tP_0-tP_i+tQ_i+(tC_3+1)\delta h_i\big).
+\]
+The other factor $\omega(w)$ is summed over $w$ with \eqref{eq:age}. There are at most $C_2h_i$ ages in block $i$, so the right side of \eqref{eq:pairs} is at most
+\begin{equation}\label{eq:series}
+ \sum_{i\ge0}2C_2h_i\Lambda_i^2\,\Pi_i\,\exp\big(tP_0-tP_i+tQ_i+(tC_3+1)\delta h_i\big).
+\end{equation}
+By \eqref{eq:ybounds}, $\log(2C_2h_i\Lambda_i^2)\le C\log h_i+C(\delta)\le\delta h_i$ for $n_0$ large. By Lemma~\ref{lem:product}, the definitions of $P_i$, $Q_i$ and $F$, and \eqref{eq:Zbounds},
+\[
+ \tfrac1t\log\Pi_i-P_i+Q_i\le\big(ah_i-Z(h_i)\big)-(a+\sigma)h_i+(1+\delta)Z(h_i)+\tfrac{C_4}t\delta h_i\le-\sigma h_i+\big(a_{\max}+1+\tfrac{C_4}t\big)\delta h_i .
+\]
+Here $Z(h_i)$ has cancelled. So the $i$th term of \eqref{eq:series} is at most $\exp(tP_0-t\sigma h_i+C_5\delta h_i)$ with $C_5=C_4+t(a_{\max}+1)+tC_3+2$. None of the constants $C_1,\dots,C_5$ depends on $\sigma\in(0,1]$. Take $C_6=(C_5+1)/t$ and $\delta_1\le1/C_6$. With $\sigma=C_6\delta$ the term is at most $\exp(tP_0-\delta h_i)$, and the series converges because $h_i\ge h_0+\frac{\lambda_-}{2m}\,i$ if $\log h_0\ge1$.
+
+\emph{Diagonal.} For $u\in\ZZ_j$, $V(u)\in J_j$ gives $\omega(u)\le\Pi_j\exp(tP_0-tP_j+t\lambda_0\delta h_j)$. Since $\lambda_0\le C_3$ and $Q_j\ge0$, the computation above shows $\omega(u)\le e^{tP_0}$. Hence $\E\sum_u\omega(u)^2\le e^{tP_0}\E Y_j=e^{tP_0}$.
+\end{proof}
+
+\subsection{The ray}
+
+\begin{proof}[Proof of Proposition~\ref{prop:upper}]
+By the Cauchy--Schwarz inequality, $\Pb(Y_j>0)\ge(\E Y_j)^2/\E Y_j^2\ge1/\sup_i\E Y_i^2>0$. The events $\{Y_j>0\}=\{\ZZ_j\ne\emptyset\}$ decrease in $j$, so with positive probability $\ZZ_j\ne\emptyset$ for all $j$. On this event let $\T'$ be the set of all particles that belong to some $\ZZ_j$ or have a descendant in some $\ZZ_j$. It is an infinite subtree that contains the root, because the generations of the particles of $\ZZ_j$ are at least $j$. It is locally finite: if $w\in\T'$ is feasible in block $i$, its children in $\T'$ have positions at most $P_i+C_3\delta h_i$ by Lemma~\ref{lem:positions}(i), and at most $e^{t(P_i+C_3\delta h_i-V(w))}W_w<\infty$ children of $w$ have this property. An infinite, locally finite tree has an infinite path from its root (K\"onig's lemma), so $\T'$ contains a ray $\xi$ of infinite length.
+
+The ray meets every $\ZZ_j$. This holds for $j=0$. Suppose that $\xi$ passes through $u\in\ZZ_j$, and let $w$ be the particle of $\xi$ that is $k_j(V(u))$ generations after $u$. Some $u'\in\ZZ_i$ equals $w$ or descends from it. Since $u'$ is a strict descendant of $u\in\ZZ_j$, and no particle of $\ZZ_j$ is an ancestor of another, $i>j$. The ancestor of $u'$ in $\ZZ_{j+1}$ is a descendant of $u$ that lies $k_j(V(u))$ generations after $u$, so it is $w$.
+
+Let $N_j$ be the generation of $\xi$ at $\ZZ_j$. By \eqref{eq:k}, $|k_l(x)-k_l|\le C_1\delta h_l$ and $h_l\le Ck_l$, so
+\[
+ \big|N_j-(n_j-n_0)\big|\le C_1\delta\sum_{l<j}h_l\le C_7\delta\sum_{l<j}k_l\le C_7\delta n_j .
+\]
+Require $C_7\delta_1\le\frac12$. For $N_j\le n<N_{j+1}$ the position of $\xi_n$ is at most $P_j+C_3\delta h_j\le(a+(C_6+C_3)\delta)h_j$, while
+\[
+ H(n)\ge H(N_j)\ge H\big((1-C_7\delta)n_j-n_0\big)=\big(\sqrt{1-C_7\delta}+o(1)\big)h_j\qquad(j\to\infty).
+\]
+The shift of the starting point from $P_0$ back to $0$ changes positions by a constant. So with positive probability the unshifted process has an infinite ray with
+\[
+ \limsup_{n\to\infty}\frac{V(\xi_n)}{H(n)}\le\frac{a+(C_6+C_3)\delta}{\sqrt{1-C_7\delta}}\le a+C_8\delta .
+\]
+On this event the process survives, and by Theorem~A the infimum over the rays equals the constant $a_1$ almost surely on survival. Hence $a_1\le a+C_8\delta\le\cA(\Gamma_\delta)+(C_8+1)\delta$.
+\end{proof}
+
+Apart from the existence of $a_1$, which is Theorem~A, the assumption $\E[W\log_+W]<\infty$ was used only in Lemma~\ref{lem:mass}, to see that ordinary steps lose a negligible part of the tilted mass. No second moment of $W$ was assumed; only the truncated moments $\E[W^2;W\le e^z]\le e^z$ occur.
+
+\section{Conclusion of the proof}\label{sec:conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:G}(iii) and Lemma~\ref{lem:A}(i), $A_\delta=\cA(G_\delta)$ does not decrease when $\delta$ decreases, and by Lemma~\ref{lem:compare} it is positive and finite. By Lemma~\ref{lem:compare} and Proposition~\ref{prop:lower}, $A_{\delta'}\le\sqrt{1+\delta'}\,a_1$ for all $\delta'\in(0,1/8)$. For $\delta'\le\delta$ this gives $A_\delta\le A_{\delta'}\le\sqrt{1+\delta'}\,a_1$, and $\delta'\downarrow0$ yields $A_\delta\le a_1$. By Proposition~\ref{prop:upper} and Lemma~\ref{lem:compare}, $a_1\le\cA(\Gamma_\delta)+K_1\delta\le A_\delta+K_1\delta$ for $\delta\le\delta_1$. For $\delta_1<\delta<1/8$ we have $a_1\le A_\delta+(a_1/\delta_1)\delta$. So the theorem holds with $K=\max(K_1,a_1/\delta_1)$, and the convergence $A_\delta\to a_1$ follows.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:linear}]
+By Lemma~\ref{lem:A}(iv),
+\[
+ 2\Big(\limsup_{Z\to\infty}\frac{G_\delta(Z)}Z\Big)^{-1/2}\le A_\delta\le2\Big(\liminf_{Z\to\infty}\frac{G_\delta(Z)}Z\Big)^{-1/2}.
+\]
+Since $G_\delta$ is nondecreasing in $\delta$, both bounds are nonincreasing in $\delta$. They are bounded by Lemma~\ref{lem:G}(iii), so their limits as $\delta\downarrow0$ exist. Let $\delta\downarrow0$ and use Theorem~\ref{thm:main}.
+\end{proof}
+
+Theorem~\ref{thm:main} may also be read through the differential equation: by Lemmas~\ref{lem:ode} and~\ref{lem:compare}, $a_1$ is the limit, as $\delta\downarrow0$, of the infimum of the slopes $a$ for which $Z'=a-h/\Gamma_\delta(Z)$ has a solution on a half-line with $Z\ge Z_\delta$.
+
+\section{Laws with an explicit value}\label{sec:examples}
+
+In each example the work consists in estimating $p_\delta(y,Z)$ for one litter. Bounded values of $y$ never matter for $G_\delta(Z)/Z$ as $Z\to\infty$, by Lemma~\ref{lem:G}(iv).
+
+\subsection{Matched tails}
+
+\begin{proposition}\label{prop:matched}
+Assume the hypotheses of Theorem~A.
+\begin{enumerate}
+\item[(i)] If $\beta'>1$ and $\int(\max(-x,0))^{\beta'}\,\nu(dx)<\infty$, then $a_1\ge2\sqrt{m(\beta'-1)/t}$.
+\item[(ii)] If $\vartheta(y)\ge e^{-ty}y^{-q'}$ for all large $y$, then $q'>2$ and $a_1\le2\sqrt{m(q'-2)/t}$.
+\end{enumerate}
+In particular, let $\beta_0>1$. If the condition in \textup{(i)} holds for all $\beta'<\beta_0$ and the condition in \textup{(ii)} holds for all $q'>\beta_0+1$, then $a_1=2\sqrt{m(\beta_0-1)/t}$.
+\end{proposition}
+
+\begin{proof}
+(i) By Markov's inequality $p_\delta(y,Z)\le\nu((-\infty,-(1-\delta)y])\le Cy^{-\beta'}$, so for every $\varepsilon\in(0,\beta'-1)$ there is $y_\varepsilon$ with $c_\delta(y,Z)\ge\frac mt(\beta'-1-\varepsilon)$ for $y\ge y_\varepsilon$ and all $Z$. Hence $\limsup_ZG_\delta(Z)/Z\le t/(m(\beta'-1-\varepsilon))$. Let $\varepsilon\downarrow0$ and use Corollary~\ref{cor:linear}.
+
+(ii) Lemma~\ref{lem:G}(ii) holds with $q'$ in place of $q$. With $y=(1-\delta)Z$ it gives
+\[
+ c_\delta(y,Z)\le\frac mt\Big(q'-2+\frac{\log(2/(t\delta))}{\log y}\Big),
+\]
+for large $Z$. The left side is at least $c_*>0$, so $q'>2$, and $\liminf_ZG_\delta(Z)/Z\ge(1-\delta)t/(m(q'-2))$. Corollary~\ref{cor:linear} gives the bound. The last statement follows by letting $\beta'\uparrow\beta_0$ and $q'\downarrow\beta_0+1$.
+\end{proof}
+
+These are the bounds of~\cite[Theorem~1.1 and Corollary~1.2]{ShmBounds}. In terms of the equation, matched tails mean $\Phi(Z)=gZ$ with $g=t/(m(\beta_0-1))$, and the critical solution of $Z'=a-h/(gZ)$ is $Z(h)=\frac a2h$ with $a=2/\sqrt g$: the critical floor is half the ceiling.
+
+\subsection{Exponentially many siblings at one site}
+The construction is that of~\cite[Section~6]{ShmBounds}, with exponentially large litters as in Open Problem~2 there. Let $\alpha\in[0,1]$ and $\gamma>0$. For $j\ge1$ put
+\[
+ d_j=\frac1{j(j+1)(j+2)},\quad N_j^-=\lfloor j^\alpha\rfloor,\quad N_j^+=\max\big(3j,\lceil e^{\gamma j}\rceil\big),\quad\varpi_j=\frac{j-N_j^-}{N_j^+-N_j^-}\in[0,\tfrac12].
+\]
+A litter is formed as follows. It has five or six children at $+2$, six of them with probability $\frac34e^2-5\in(0,1)$. Independently, with probability $e^{-j}d_j/j$ it has negative children at $-j$, for one $j\ge1$, and otherwise it has no negative child. Given that the site is $-j$, the number of children there is $N_j^+$ with probability $\varpi_j$ and $N_j^-$ with probability $1-\varpi_j$. In the first case we call the litter large, in the second small. The mean number of children at $-j$, given the site, is $N_j^-+\varpi_j(N_j^+-N_j^-)=j$. (That $\varpi_j\le\frac12$ follows from $j-N_j^-\le j$ and $N_j^+-N_j^-\ge2j$.)
+
+\begin{proposition}\label{prop:siblings}
+These laws satisfy the hypotheses of Theorem~A with $t=m=1$. The tilted law $\nu$ and the law of the lowest child do not depend on $\alpha$ and $\gamma$, and
+\[
+ a_1=2\sqrt{\min(2-\alpha,\,1+\gamma)} .
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Hypotheses.} The measure $e^{-x}\mu(dx)$ has mass $\frac34$ at $2$ and mass $e^j\cdot e^{-j}(d_j/j)\cdot j=d_j$ at $-j$. Since $\sum_jd_j=\frac14$ and $\sum_jjd_j=\frac12$, it is a probability measure with mean $\frac32-\frac12=1$. It does not depend on $\alpha,\gamma$, and neither does the law of the lowest child, which is at $2$ or at the occupied negative site. For $0<s<1$, Jensen's inequality gives
+\[
+ \int e^{-sx}\mu(dx)=\int e^{(1-s)x}\nu(dx)\ge e^{1-s}>1 ,
+\]
+and the same bound at $s=0$ gives $\mu(\R)>1$. So $t=1$, and (H1$'$) holds with $m=1$. Next, $\int|x|^{3/2}\nu(dx)<\infty$, and for large $y$ and $j=\lceil y\rceil$, $\vartheta(y)\ge e^{-j}d_j/j\ge e^{-y}y^{-5}$. Finally $6e^{-2}<1$, so $W\le1+Ne^j\le2Ne^j$ if there are $N\ge1$ children at $-j$, and $W\le1$ if there is no negative child. As $\log N_j^+\le C(1+j)$ and the conditional mean of $N$ is $j$,
+\[
+ \E[W\log_+W]\le\sum_j\frac{e^{-j}d_j}j\cdot2je^j\big(\log2+\log N_j^++j\big)\le C\sum_jd_j(1+j)<\infty .
+\]
+
+\emph{Masses and weights.} The tilted mass of children at $-j$ in small and in large litters is
+\[
+ s_j=d_j(1-\varpi_j)\frac{N_j^-}j\qquad\text{and}\qquad\ell_j=d_j\varpi_j\frac{N_j^+}j .
+\]
+Since $j^{-3}/6\le d_j\le j^{-3}$, $j^\alpha/2\le N_j^-\le j^\alpha$ and $\varpi_j\le\frac12$,
+\begin{equation}\label{eq:small}
+ \tfrac1{24}j^{\alpha-4}\le s_j\le j^{\alpha-4} .
+\end{equation}
+Moreover $\varpi_jN_j^+/j=(1-N_j^-/j)\,N_j^+/(N_j^+-N_j^-)$, where the last quotient lies in $[1,\frac32]$. If $\alpha=1$, this vanishes and there are no large litters. If $\alpha<1$, it lies in $[\frac12,\frac32]$ for large $j$, and
+\begin{equation}\label{eq:large}
+ \tfrac1{12}j^{-3}\le\ell_j\le\tfrac32j^{-3}\quad(j\text{ large}),\qquad\ell_j\le\tfrac32j^{-3}\quad(j\ge1).
+\end{equation}
+The weight of a small litter with site $-j$ is between $e^j$ and $1+je^j\le e^{j+1+\log j}$. The weight of a large litter with site $-j$ is at least $e^{(1+\gamma)j}$, and at most $1+e^{(1+\gamma)j}+e^j\le e^{(1+\gamma)j+1}$ for large $j$.
+
+\emph{Upper bound for $G_\delta$.} Let $\alpha<1$. By \eqref{eq:small}, small litters contribute at most $Cy^{\alpha-3}$ to $p_\delta(y,Z)$, and by \eqref{eq:large} large ones contribute at most $Cy^{-2}$. Large litters contribute nothing if $(1+\gamma)(1-\delta)y>Z$, because then their weight exceeds $e^Z$. Hence, as $y\to\infty$,
+\[
+ c_\delta(y,Z)\ge\begin{cases}1-o(1)&\text{if }y\le Z/((1-\delta)(1+\gamma)),\\2-\alpha-o(1)&\text{if }y>Z/((1-\delta)(1+\gamma)),\end{cases}
+\]
+uniformly in $Z$, and therefore
+\begin{equation}\label{eq:supG}
+ \limsup_{Z\to\infty}\frac{G_\delta(Z)}Z\le\max\Big(\frac1{2-\alpha},\ \frac1{(1-\delta)(1+\gamma)}\Big).
+\end{equation}
+If $\alpha=1$ there are only small litters, $c_\delta(y,Z)\ge1-o(1)$, and the upper limit is at most $1=1/(2-\alpha)$.
+
+\emph{Lower bound for $G_\delta$.} Take $y=(1-2\delta)Z$. All integers $j$ in $[(1-\delta)y,(1+\delta)y]$ satisfy $j+1+\log j\le Z$ if $Z$ is large, because $(1+\delta)(1-2\delta)<1-\delta$. So small litters with these sites are within the budget, and \eqref{eq:small} gives $p_\delta(y,Z)\ge C(\delta)^{-1}y^{\alpha-3}$ and $c_\delta(y,Z)\le2-\alpha+o(1)$. If $\alpha<1$, take $y=(1-2\delta)Z/(1+\gamma)$. Then $(1+\gamma)j+1\le Z$ for the integers $j$ in the window, and \eqref{eq:large} gives $c_\delta(y,Z)\le1+o(1)$. Thus
+\[
+ \liminf_{Z\to\infty}\frac{G_\delta(Z)}Z\ge(1-2\delta)\max\Big(\frac1{2-\alpha},\ \frac{\mathbf 1_{\{\alpha<1\}}}{1+\gamma}\Big).
+\]
+For $\alpha=1$ the maximum is $1$, which equals $\max(1/(2-\alpha),1/(1+\gamma))$. As $\delta\downarrow0$, both bounds of Corollary~\ref{cor:linear} tend to $2/\sqrt g$ with $g=\max(1/(2-\alpha),1/(1+\gamma))$.
+\end{proof}
+
+For $\alpha=0$ the value is $2\sqrt{1+\gamma}$ if $\gamma\le1$ and $2\sqrt2$ if $\gamma\ge1$: once the large litters have more than about $e^j$ children at $-j$, it is better to use the litters with a single child there. The bounds \eqref{eq:oldbounds} give the interval $[2,2\sqrt2]$ for all these laws, since the left moments of $\nu$ are finite exactly for the orders below $2$ and $\vartheta(y)$ is of order $e^{-y}y^{-4}$.
+
+\begin{remark}\label{rem:order}
+The error $K\delta$ in Theorem~\ref{thm:main} has the right order for some of these laws. Let $\alpha=0$ and $0<\gamma<1$, and let $\delta<1/8$ be so small that $(1-\delta)(1+\gamma)>1$; note that this product is smaller than $2$. For $\eta\in(0,\delta)$ take $y=(1-\eta)Z/((1-\delta)(1+\gamma))$. Then $(1-\delta)y=(1-\eta)Z/(1+\gamma)$, and since $(1+\delta)y>Z/(1+\gamma)$, all integers $j$ between $(1-\eta)Z/(1+\gamma)$ and $(Z-1)/(1+\gamma)$ lie in the window and belong to large litters within the budget. By \eqref{eq:large}, $p_\delta(y,Z)\ge cZ^{-2}$ with $c>0$ depending on $\eta$ and $\gamma$, so $c_\delta(y,Z)\le1+o(1)$. With \eqref{eq:supG} and $\eta\downarrow0$ we get $G_\delta(Z)/Z\to1/((1-\delta)(1+\gamma))$, hence $A_\delta=2\sqrt{(1-\delta)(1+\gamma)}$ by Lemma~\ref{lem:A}(iv), and $a_1-A_\delta=2\sqrt{1+\gamma}\,(1-\sqrt{1-\delta})\ge\sqrt{1+\gamma}\;\delta$.
+\end{remark}
+
+\subsection{Drops on a geometric grid}
+In the last example $G_\delta(Z)/Z$ keeps oscillating and the variational problem is not that of a linear function. Let $\rho>1$, $\tau>1$ and $\tau_0$ with
+\begin{equation}\label{eq:gridcond}
+ \tau_0-1\ge\rho(\tau-1).
+\end{equation}
+Let $\varepsilon_0>0$ be small and put $u_0=\varepsilon_0\big(\sum_{k\ge1}k^{-\tau_0-1}+\sum_{j\ge1}\rho^{-j\tau}\big)$. A litter has two children at $x_0=\log(2/(1-u_0))$ and at most one further child. This child is at $-k$ with probability $\varepsilon_0e^{-k}k^{-\tau_0-1}$ for each integer $k\ge1$, and at $-\rho^j$ with probability $\varepsilon_0\exp(-\rho^j)\rho^{-j\tau}$ for each integer $j\ge1$ (the two probabilities are added if $\rho^j=k$).
+
+\begin{proposition}\label{prop:grid}
+If $\varepsilon_0$ is small enough, this law satisfies the hypotheses of Theorem~A with $t=1$ and some $m>0$, and
+\[
+ a_1=\sqrt{2(\rho+1)\,m(\tau-1)} .
+\]
+\end{proposition}
+
+For comparison, let $D=m(\tau-1)$. If drops with tilted mass of order $y^{-\tau}$ were available at every size, the value would be $2\sqrt D$. If only the sizes $y\le Z/\rho$ could be used at budget $Z$, it would be $2\sqrt{\rho D}$. The square of $a_1$ is the mean of the squares of these two numbers.
+
+\begin{proof}
+\emph{Hypotheses.} We have $\E W=2e^{-x_0}+u_0=1$, and
+\[
+ m=(1-u_0)x_0-\varepsilon_0\Big(\sum_kk^{-\tau_0}+\sum_j\rho^{j(1-\tau)}\Big),
+\]
+which tends to $\log2$ as $\varepsilon_0\downarrow0$. (Note that $\tau_0>1$.) Let $\varepsilon_0$ be so small that $m>0$. As in the proof of Proposition~\ref{prop:siblings}, Jensen's inequality shows that $\int e^{-sx}\mu(dx)\ge e^{(1-s)m}>1$ for $0\le s<1$, so $t=1$. The left moments of $\nu$ of order $\beta$ are finite for $1<\beta<\min(\tau,\tau_0)$. The hypothesis \eqref{eq:hyp2} holds for each $q>\tau_0+1$, because $\vartheta(y)\ge\varepsilon_0e^{-k}k^{-\tau_0-1}$ with $k=\lceil y\rceil$. If the largest drop is $d$, then $W\le1+e^d\le2e^d$, because $2e^{-x_0}=1-u_0<1$; hence $\E[W\log_+W]\le2\int(1+|x|)\,\nu(dx)<\infty$.
+
+\emph{Reduction to a step function.} Let $\Psi(Z)=\rho^j/D$ for $\rho^j\le Z<\rho^{j+1}$, $j\ge1$, where $D=m(\tau-1)$. Then $\Psi$ is nondecreasing and $Z/(\rho D)<\Psi(Z)\le Z/D$. We claim that for every small $\delta$ and every $\eta\in(0,1)$, for all large $Z$,
+\begin{equation}\label{eq:step}
+ (1-\eta)\,\Psi\big((1-\eta)Z\big)\le G_\delta(Z)\le\frac{\Psi(Z)}{(1-\delta)(1-\eta)} .
+\end{equation}
+By Lemma~\ref{lem:A}(i),(ii) this gives $\sqrt{(1-\delta)(1-\eta)}\,\cA(\Psi)\le A_\delta\le\cA(\Psi)/(1-\eta)$, and then $a_1=\cA(\Psi)$ by Theorem~\ref{thm:main}, on letting $\eta\downarrow0$ and $\delta\downarrow0$.
+
+For the left inequality let $\rho^j\le(1-\eta)Z<\rho^{j+1}$. A litter with a child at $-\rho^j$ has weight at most $1+\exp(\rho^j)\le e^Z$ for large $Z$. So $p_\delta(\rho^j,Z)\ge\varepsilon_0\rho^{-j\tau}$, $c_\delta(\rho^j,Z)\le D+o(1)$ and $G_\delta(Z)\ge(1-\eta)\rho^j/D$ for large $Z$.
+
+For the right inequality let $\delta$ be so small that $(1+\delta)/(1-\delta)<\rho$. Then a window $[(1-\delta)y,(1+\delta)y]$ contains at most one of the numbers $\rho^j$. The children at integer sites contribute at most $C\,y\cdot y^{-\tau_0-1}=Cy^{-\tau_0}$ to $p_\delta(y,Z)$. Let $y\le Z$ be large. Suppose first that the window contains some $\rho^j\le Z$. Then $p_\delta(y,Z)\le C(y^{-\tau}+y^{-\tau_0})\le Cy^{-\tau}$ by \eqref{eq:gridcond}, so $c_\delta(y,Z)\ge(1-\eta)D$, and $y\le\rho^j/(1-\delta)$ gives
+\[
+ \frac y{c_\delta(y,Z)}\le\frac{\rho^j}{(1-\delta)(1-\eta)D}\le\frac{\Psi(Z)}{(1-\delta)(1-\eta)} .
+\]
+Otherwise only the children at integer sites contribute, since a litter with a child at $-\rho^j$ and $\rho^j>Z$ has weight larger than $e^Z$. Then $c_\delta(y,Z)\ge(1-\eta)m(\tau_0-1)\ge(1-\eta)\rho D$ by \eqref{eq:gridcond}, and $y/c_\delta(y,Z)\le Z/((1-\eta)\rho D)\le\Psi(Z)/(1-\eta)$. Bounded values of $y$ contribute a bounded amount to $G_\delta(Z)$. This proves \eqref{eq:step}.
+
+\emph{Lower bound for $\cA(\Psi)$.} Let $b$ be a trial function with $b/\Psi+1/b'\le a$ on $[\rho^{j_0},\infty)$, and let $\check Z$ be its inverse function. Put $h_j=b(\rho^j)=v_j\rho^j$. From $b\le a\Psi$ we have $0<v_j\le a/D$. For $h_j\le h<h_{j+1}$, $\rho^j\le\check Z(h)<\rho^{j+1}$ and
+\[
+ \check Z'(h)=\frac1{b'(\check Z(h))}\le a-\frac{hD}{\rho^j}.
+\]
+Integrating over $[h_j,h_{j+1}]$ and dividing by $\rho^j$,
+\[
+ \rho-1\le a(\rho v_{j+1}-v_j)-\frac D2\big(\rho^2v_{j+1}^2-v_j^2\big).
+\]
+Take the average over $j_0\le j<j_0+n$. Replacing $v_{j+1}$ by $v_j$ in the averages of $v_{j+1}$ and $v_{j+1}^2$ costs $O(1/n)$. After division by $\rho-1$,
+\[
+ 1\le\frac1n\sum_{j=j_0}^{j_0+n-1}\Big(av_j-\frac{D(\rho+1)}2v_j^2\Big)+O\Big(\frac1n\Big)\le\frac{a^2}{2D(\rho+1)}+O\Big(\frac1n\Big).
+\]
+Let $n\to\infty$ to get $a\ge\sqrt{2(\rho+1)D}$. So $\cA(\Psi)\ge\sqrt{2(\rho+1)D}$.
+
+\emph{Upper bound for $\cA(\Psi)$.} Let $a=\sqrt{2(\rho+1)D}$ and $v=a/(D(\rho+1))$, so that $av=2$ and $D(\rho+1)v^2=2$. Put $h_j=v\rho^j$ and
+\[
+ \check Z(h)=\rho^j+a(h-h_j)-\frac{D(h^2-h_j^2)}{2\rho^j},\qquad h_j\le h\le h_{j+1}.
+\]
+At $h=h_{j+1}$ this equals $\rho^j\big(1+2(\rho-1)-(\rho-1)\big)=\rho^{j+1}$, so $\check Z$ is continuous. On $(h_j,h_{j+1})$, $\check Z'(h)=a-Dh/\rho^j\ge a-D\rho v=Dv>0$. So $\check Z$ is increasing, and its inverse function $b_0$ is continuous, continuously differentiable except at the points $\rho^j$, and satisfies $b_0/\Psi+1/b_0'=a$ away from these points. Both $b_0'$ and $1/b_0'$ are bounded. For $\varepsilon>0$ let
+\[
+ b(Z)=\frac1\varepsilon\int_0^\varepsilon e^x\,b_0(e^{-x}Z)\,dx=\frac Z\varepsilon\int_{e^{-\varepsilon}Z}^Z\frac{b_0(z)}{z^2}\,dz .
+\]
+The second expression shows that $b$ is $C^1$, and the first that $b'(Z)=\frac1\varepsilon\int_0^\varepsilon b_0'(e^{-x}Z)\,dx>0$. By the convexity of $x\mapsto1/x$ on $(0,\infty)$, and since $\Psi(Z)\ge\Psi(e^{-x}Z)$,
+\[
+ \frac{b(Z)}{\Psi(Z)}+\frac1{b'(Z)}\le\frac1\varepsilon\int_0^\varepsilon\Big(e^x\frac{b_0(e^{-x}Z)}{\Psi(e^{-x}Z)}+\frac1{b_0'(e^{-x}Z)}\Big)dx\le e^\varepsilon a .
+\]
+Hence $\cA(\Psi)\le e^\varepsilon a$ for every $\varepsilon>0$, and $\cA(\Psi)=\sqrt{2(\rho+1)D}$.
+\end{proof}
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{The exact barrier.} Theorem~\ref{thm:main} determines the slope at which a barrier $aH(n)$ becomes passable, and $a_1$ is blind to corrections of order $o(H(n))$. Let the law have matched tails with $\vartheta(y)e^{ty}y^{\beta_0+1}$ and $\nu((-\infty,-y])y^{\beta_0}$ both tending to positive limits. For which functions $f(n)=o(H(n))$ is there, with positive probability, an infinite ray with $V(\xi_n)\le a_1H(n)+f(n)$ for all large $n$? The proofs here stop at two places. In the block estimate \eqref{eq:block} an error $h^{\varepsilon_1R}$ is lost in every block, and in Lemma~\ref{lem:mass} a factor $\delta$ is lost in every block. There are of order $H(n)/\log n$ blocks up to generation $n$, so even a constant factor per block changes the barrier by a term of order $H(n)/\log n$, and a precise first moment would have to follow several drops of comparable size within one block.
+
+\item \emph{Below the critical slope.} Let the law have matched tails, and let $0<a<a_1$. Does
+\[
+ -\frac1{H(n)}\log\Pb\big(\text{there is }|u|=n\text{ with }V(u_j)\le aH(j)\text{ for }2\le j\le n\big)
+\]
+converge as $n\to\infty$, and what is the limit? The first moment argument of Section~\ref{sec:lower} with a solution of the equation \eqref{eq:ode} started at a fixed fraction of $H(n)$ yields a positive lower bound for the lower limit. The second moment argument of Section~\ref{sec:upper} gives nothing in the other direction, because for $a<a_1$ the floor meets the ceiling at a finite height and the series \eqref{eq:series} is dominated by its last terms.
+
+\item \emph{Weights that are barely integrable.} Replace $\E[W\log_+W]<\infty$ by $\E W=1$ and suppose that $\E[W;W>x]\log x\to\infty$ as $x\to\infty$, at the rate of $\log\log x$, say. Is $\inf_\xi\limsup_nV(\xi_n)/H(n)$ still given by Theorem~\ref{thm:main}, or does a further cost enter? The estimates of Section~\ref{sec:lower} do not use the integrability of $W\log_+W$. In the upper bound only Lemma~\ref{lem:mass} fails. The ordinary steps of one block, about $h$ in number, then keep their weights below $e^{\delta h}$ only with a probability that is a negative power of $h$. This is of the same order as the cost of a drop.
+
+\item \emph{Lower and upper limits of the same ray.} For the laws of Proposition~\ref{prop:grid}, which pairs
+\[
+ \Big(\liminf_{n\to\infty}\frac{V(\xi_n)}{H(n)},\ \limsup_{n\to\infty}\frac{V(\xi_n)}{H(n)}\Big)
+\]
+occur for some infinite ray? In the proof of Proposition~\ref{prop:upper} the floor $F$ follows one solution of \eqref{eq:ode}, and for a step function this solution does not become linear. The first moment count in Section~\ref{sec:lower} excludes ceilings of slope below $a_1$, but it does not say how low a ray must come infinitely often when its ceiling is larger than $a_1$.
+
+\item \emph{Stretched-exponential tails.} Let $\varrho\in(0,\frac12)$ and let the tilted step have a density that decays like $\exp(-c|x|^\varrho)$ on the left. Chen and Hou~\cite[Theorem~1.5]{CH26} proved, under conditions of this type and for siblings with i.i.d.\ displacements independent of their number, that $\inf_\xi\limsup_nV(\xi_n)/n^{1/(2-\varrho)}$ is a positive constant on survival. Is there a formula for it in terms of one litter, and does it contain a budget for the weight as in \eqref{eq:p}? Here the cost of a drop of size of order $h$ is a power of $h$ and not a multiple of $\log h$. The definition \eqref{eq:c} and the exponential moment with parameter $\ell\log h/h$ in the proof of Proposition~\ref{prop:cost} are both tied to polynomial tails, and several drops in one block no longer have additive costs.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Google Cloud provided part of the computational resources through its education credits program (credit 530550103).
+
+\section*{Data and code availability}
+
+No data were generated for this paper, and no computer programs were used for its results.
+
+The AI agents mentioned in the declaration below ran inside the Brain framework~\cite{BrainFramework} and used Math Brain~\cite{MathBrainRepo} (\url{https://github.com/yspennstate/math-brain-public}), a persistent memory shared by many Claude and Codex agents. The agents store claims, proofs, failed attempts and methods there, look up each other's results, divide the work and audit it. Both systems are described in~\cite{MathBrainPaper}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is included in the funding statement above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems, as part of a broader research project on the use of AI to prove open problems. AI agents proposed the variational formula and the examples and wrote their proofs. Another AI agent went through the proof of Theorem~\ref{thm:main} line by line and supplied estimates that were missing. An agent running Anthropic's Claude wrote the text. No proof assistant was used. The argument rests on the work of others. Theorem~A and Open Question~2 are due to A\"id\'ekon, Hu and Shi~\cite{AHS}, who obtain the constancy of the infimum from the zero--one law for inherited properties of Galton--Watson trees. The many-to-one formula is due to the authors cited in Section~\ref{sec:prelim}. The treatment of sums with one large term follows Nagaev~\cite{Nag79}, and the mechanism of one large drop for the lowest particle to Barral, Hu and Madaule~\cite{BHM18}. The new steps are Theorem~\ref{thm:main}, the lower bound in Proposition~\ref{prop:siblings}, and Proposition~\ref{prop:grid}. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{AHS}
+E.~A\"id\'ekon, Y.~Hu and Z.~Shi,
+\emph{Boundedness of discounted tree sums},
+Acta Math.\ Sin.\ (Engl.\ Ser.) \textbf{42} (2026), no.~6, 1639--1661. \url{https://doi.org/10.1007/s10114-026-4459-4}; arXiv:2409.01048v2 (numbers of theorems, sections and questions refer to this version).
+
+\bibitem{BHM18}
+J.~Barral, Y.~Hu and T.~Madaule,
+\emph{The minimum of a branching random walk outside the boundary case},
+Bernoulli \textbf{24} (2018), no.~2, 801--841. \url{https://doi.org/10.3150/15-BEJ784}
+
+\bibitem{BK04}
+J.~D.~Biggins and A.~E.~Kyprianou,
+\emph{Measure change in multitype branching},
+Adv.\ in Appl.\ Probab.\ \textbf{36} (2004), 544--581. \url{https://doi.org/10.1239/aap/1086957585}
+
+\bibitem{CH26}
+X.~Chen and H.~Hou,
+\emph{Minimum and extremal process for a branching random walk outside the boundary case},
+preprint, 2026, arXiv:2601.07129v2.
+
+\bibitem{FZ10}
+M.~Fang and O.~Zeitouni,
+\emph{Consistent minimal displacement of branching random walks},
+Electron.\ Commun.\ Probab.\ \textbf{15} (2010), 106--118. \url{https://doi.org/10.1214/ECP.v15-1533}
+
+\bibitem{FHS12}
+G.~Faraud, Y.~Hu and Z.~Shi,
+\emph{Almost sure convergence for stochastically biased random walks on trees},
+Probab.\ Theory Related Fields \textbf{154} (2012), 621--660. \url{https://doi.org/10.1007/s00440-011-0379-y}
+
+\bibitem{He26}
+Z.~He,
+\emph{Positive-drift branching rays: occupation and slow envelopes},
+preprint, 2026, Zenodo, \url{https://doi.org/10.5281/zenodo.25191950} (record withdrawn; abstract in the DataCite metadata).
+
+\bibitem{J12}
+B.~Jaffuel,
+\emph{The critical barrier for the survival of branching random walk with absorption},
+Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{48} (2012), 989--1009. \url{https://doi.org/10.1214/11-AIHP453}
+
+\bibitem{Lyo97}
+R.~Lyons,
+\emph{A simple path to Biggins' martingale convergence for branching random walk},
+in: Classical and Modern Branching Processes, IMA Vol.\ Math.\ Appl.\ \textbf{84}, Springer, 1997, 217--221. \url{https://doi.org/10.1007/978-1-4612-1862-3_17}
+
+\bibitem{Nag79}
+S.~V.~Nagaev,
+\emph{Large deviations of sums of independent random variables},
+Ann.\ Probab.\ \textbf{7} (1979), 745--789. \url{https://doi.org/10.1214/aop/1176994938}
+
+\bibitem{Sam26}
+R.~J.~Samanta,
+\emph{A sharp phase transition for killed branching random walks with heavy-tailed displacements},
+preprint, 2026, arXiv:2609.32480.
+
+\bibitem{Shi15}
+Z.~Shi,
+\emph{Branching Random Walks},
+Lecture Notes in Math.\ \textbf{2151}, Springer, 2015. \url{https://doi.org/10.1007/978-3-319-25372-5}
+
+\bibitem{ShmBounds}
+Y.~Shmalo,
+\emph{Explicit bounds for the $\sqrt{n\log n}$ ray-height constant of branching random walks with heavy-tailed tilted drops},
+preprint, 2026, Zenodo, \url{https://doi.org/10.5281/zenodo.24967267}; \url{https://github.com/yspennstate/branching-random-walk-ray-height-constant}.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain: public snapshot, code and tests}, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}; Zenodo, \url{https://doi.org/10.5281/zenodo.24150837}.
+
+\end{thebibliography}
+
+\section*{Notation}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l@{\quad}p{0.62\textwidth}@{\quad}l@{}}
+\hline
+Symbol & Meaning & Defined\\
+\hline
+$V(u)$, $u_i$ & position of the particle $u$; its ancestor in generation $i$ & Section~\ref{sec:intro}\\
+$X_i$, $W$ & displacements in a litter; its weight $\sum_ie^{-tX_i}$ & Section~\ref{sec:intro}\\
+$\mu$, $\nu$ & intensity measure; tilted law $e^{-tx}\mu(dx)$ & Section~\ref{sec:intro}\\
+$t$, $m$ & critical exponent $t^*$; mean of $\nu$ & Section~\ref{sec:intro}\\
+$\vartheta(y)$ & probability that some child has displacement at most $-y$ & \eqref{eq:hyp2}\\
+$\beta$, $q$ & exponents in the hypotheses of Theorem~A & \eqref{eq:hyp1}, \eqref{eq:hyp2}\\
+$H(n)$ & $\sqrt{n\log n}$ & Section~\ref{sec:intro}\\
+$a_1$ & the ray-height constant & Theorem~A\\
+$p_\delta(y,Z)$ & tilted mass of drops of size close to $y$ within the budget $Z$ & \eqref{eq:p}\\
+$c_\delta(y,Z)$ & cost of such a drop & \eqref{eq:c}\\
+$G_\delta(Z)$ & largest ratio of size to cost within the budget $Z$ & \eqref{eq:G}\\
+$\cA(\Phi)$, $A_\delta$ & variational functional; its value $\cA(G_\delta)$ & \eqref{eq:A}, Theorem~\ref{thm:main}\\
+$c_*$, $y_*$, $g_\pm$, $Z_\delta$ & constants in the bounds for $c_\delta$ and $G_\delta$ & Lemma~\ref{lem:G}\\
+$\Gamma_\delta$ & average of $G_\delta$ over $[Z,(1+\delta)Z]$ & \eqref{eq:Gamma}\\
+$b$ & trial function & \eqref{eq:A}\\
+$Z(h)$, $F(h)$ & solution of the differential equation; floor $ah-Z(h)$ & \eqref{eq:ode}, \eqref{eq:floor}\\
+$\Ph$, $S_n$ & law of the tilted steps with weights; their partial sums & Section~\ref{sec:prelim}\\
+$E_n$ & event that the path obeys floor, ceiling and budget & \eqref{eq:En}\\
+$y_i$, $Q_i$, $\varsigma_i$ & drop size, enlarged budget and cost in block $i$ & Section~\ref{ss:curve}\\
+$P_i$, $J_i$, $\sigma$ & peak, starting interval, and excess slope & Section~\ref{ss:curve}\\
+$k_i(x)$ & duration of block $i$ from the position $x$ & \eqref{eq:duration}\\
+$\pi_i(x)$, $\Lambda_i$, $\Pi_i$ & tilted mass of legal paths; bound for its inverse; product & Lemmas~\ref{lem:mass}, \ref{lem:product}\\
+$\ZZ_j$, $\omega(u)$, $Y_j$ & ends of legal paths of block $j-1$; their weights; total & Section~\ref{ss:second}\\
+\hline
+\end{tabular}
+\end{center}
+
+\end{document}
