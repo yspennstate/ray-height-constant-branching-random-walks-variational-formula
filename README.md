@@ -1,5 +1,7 @@
 # A variational formula for the √(n log n) ray-height constant of branching random walks
 
+Zenodo: [doi:10.5281/zenodo.25627181](https://doi.org/10.5281/zenodo.25627181) (all versions).
+
 Yitzchak Shmalo
 
 In a branching random walk on the line, look at the infinite rays of the tree and ask how low the highest point of a ray can stay. When the
