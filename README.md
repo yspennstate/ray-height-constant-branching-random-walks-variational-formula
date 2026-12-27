@@ -1,5 +1,7 @@
 # A variational formula for the √(n log n) ray-height constant of branching random walks
 
+[Paper (PDF)](paper/main.pdf)
+
 Zenodo: [doi:10.5281/zenodo.25627181](https://doi.org/10.5281/zenodo.25627181) (all versions).
 
 Yitzchak Shmalo
